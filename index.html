@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#020a04">
+<title>DECK OS</title>
+<style>
+:root{--bg:#020a04;--fg:#4dff88;--dim:#1c6b38;color-scheme:dark;box-sizing:border-box}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--fg);font:14px ui-monospace,SFMono-Regular,Menlo,monospace;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+header,nav{display:flex;gap:7px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--dim)}header{justify-content:space-between}header b{letter-spacing:2px}#time{font-size:12px}main{flex:1;min-height:0;padding:8px}section{display:none;height:100%;overflow:auto;border:1px solid var(--dim);padding:12px}section.on{display:block}nav{border-top:1px solid var(--dim);border-bottom:0;justify-content:center;flex-wrap:wrap;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+button,a{font:inherit;color:var(--fg);background:#06140a;border:1px solid var(--dim);border-radius:3px;padding:9px 11px;text-decoration:none;cursor:pointer}button:active,a:active{background:var(--dim)}input,textarea{font:16px ui-monospace,Menlo,monospace;background:#030d06;color:var(--fg);border:1px solid var(--dim);border-radius:3px;padding:10px;outline:none;width:100%;min-width:0}textarea{height:100%;resize:none}h2{font-size:14px;letter-spacing:2px;margin:0 0 14px;color:var(--fg)}.muted{color:var(--dim)}.row{display:flex;gap:7px;align-items:center}.row input{flex:1}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.grid a{display:block;text-align:center;padding:15px 5px}.hint{font-size:12px;color:var(--dim);line-height:1.6}#out{white-space:pre-wrap;line-height:1.5;margin-bottom:10px;min-height:60px}#cmd{border:0;border-top:1px solid var(--dim);border-radius:0;padding:12px 4px;background:transparent}#clock{font-size:clamp(42px,13vw,80px);text-align:center;margin-top:15vh;letter-spacing:2px}.todo-item{display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--dim);padding:10px 2px}.todo-item input{width:18px;height:18px;accent-color:var(--fg);flex:none}.todo-item span{flex:1;overflow-wrap:anywhere}.todo-item.done span{text-decoration:line-through;color:var(--dim)}.delete{padding:4px 9px}.calc-display{font-size:30px;text-align:right;margin:15px 0;padding:14px 8px;border:1px solid var(--dim);min-height:65px;overflow-wrap:anywhere}.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.calc-grid button{font-size:20px;padding:15px 5px}.wide{grid-column:span 2}
+</style>
+</head>
+<body>
+<header><b id="title">DECK OS</b><span id="time"></span></header>
+<main>
+<section id="term" class="on"><div id="out"></div><div class="row"><span>&gt;</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command" placeholder="type help"></div></section>
+<section id="notes"><h2>NOTES</h2><textarea id="pad" placeholder="type notes here..."></textarea></section>
+<section id="clk"><div id="clock"></div><p class="hint" style="text-align:center">SYSTEM CLOCK</p></section>
+<section id="apps"><h2>SCHOOL / EXTERNAL APPS</h2><p class="hint">Tap an app to open its official website. These open as external pages because several providers, especially Google, block embedding inside other websites.</p><div class="grid">
+<a href="https://classroom.google.com/" target="_blank" rel="noopener">CLASSROOM ↗</a>
+<a href="https://docs.google.com/document/" target="_blank" rel="noopener">DOCS ↗</a>
+<a href="https://drive.google.com/" target="_blank" rel="noopener">DRIVE ↗</a>
+<a href="https://slides.google.com/" target="_blank" rel="noopener">SLIDES ↗</a>
+<a href="https://mail.google.com/" target="_blank" rel="noopener">GMAIL ↗</a>
+<a href="https://www.wikipedia.org/" target="_blank" rel="noopener">WIKIPEDIA ↗</a>
+</div></section>
+<section id="web"><h2>WEB ACCESS</h2><p class="hint">Search the web or enter a full website address. Opens outside DECK OS.</p><form id="webform" class="row"><input id="url" type="search" enterkeyhint="go" autocapitalize="off" placeholder="search or example.com" aria-label="Search or website address"><button type="submit">GO ↗</button></form></section>
+<section id="todo"><h2> TASK LIST </h2><form id="todoform" class="row"><input id="todo-input" maxlength="180" placeholder="Add a task..." aria-label="New task"><button type="submit">ADD +</button></form><p id="todo-count" class="hint">0 ITEMS</p><div id="todo-list"></div><p class="hint">Items are saved on this device.</p><button id="clear-done" type="button">CLEAR COMPLETED</button></section>
+<section id="calc"><h2>CALCULATOR</h2><div id="calc-display" class="calc-display">0</div><div class="calc-grid">
+<button data-calc="clear">AC</button><button data-calc="back">⌫</button><button data-calc="%">%</button><button data-calc="/">÷</button>
+<button data-calc="7">7</button><button data-calc="8">8</button><button data-calc="9">9</button><button data-calc="*">×</button>
+<button data-calc="4">4</button><button data-calc="5">5</button><button data-calc="6">6</button><button data-calc="-">−</button>
+<button data-calc="1">1</button><button data-calc="2">2</button><button data-calc="3">3</button><button data-calc="+">+</button>
+<button data-calc="0" class="wide">0</button><button data-calc=".">.</button><button data-calc="=">=</button>
+</div><p class="hint">You can also type <b>calc 25*4</b> in TERMINAL.</p></section>
+</main>
+<nav><button data-w="term">TERMINAL</button><button data-w="notes">NOTES</button><button data-w="todo">LIST</button><button data-w="clk">CLOCK</button><button data-w="apps">SCHOOL</button><button data-w="web">WEB</button><button data-w="calc">CALC</button></nav>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let name=get('name')||'DECK OS';
+const show=w=>document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===w));
+document.querySelectorAll('nav [data-w]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.w)));
+$('title').textContent=name;
+$('pad').value=get('notes')||'';$('pad').addEventListener('input',()=>set('notes',$('pad').value));
+const print=t=>{$('out').textContent+=t+'\n';$('term').scrollTop=$('term').scrollHeight};
+let todo=[];try{const saved=JSON.parse(get('todo')||'[]');if(Array.isArray(saved))todo=saved.filter(x=>x&&typeof x.text==='string').map(x=>({text:x.text,done:!!x.done}));}catch(e){}
+const saveTodo=()=>set('todo',JSON.stringify(todo));
+function renderTodo(){const root=$('todo-list');root.replaceChildren();$('todo-count').textContent=`${todo.length} ITEMS · ${todo.filter(x=>!x.done).length} REMAINING`;todo.forEach((item,i)=>{const row=document.createElement('div');row.className='todo-item'+(item.done?' done':'');const check=document.createElement('input');check.type='checkbox';check.checked=item.done;check.setAttribute('aria-label','Mark '+item.text+' completed');check.addEventListener('change',()=>{todo[i].done=check.checked;saveTodo();renderTodo()});const label=document.createElement('span');label.textContent=item.text;const del=document.createElement('button');del.className='delete';del.type='button';del.textContent='×';del.setAttribute('aria-label','Delete '+item.text);del.addEventListener('click',()=>{todo.splice(i,1);saveTodo();renderTodo()});row.append(check,label,del);root.append(row)});}
+$('todoform').addEventListener('submit',e=>{e.preventDefault();const value=$('todo-input').value.trim();if(!value)return;todo.push({text:value,done:false});saveTodo();renderTodo();$('todo-input').value='';$('todo-input').focus()});
+$('clear-done').addEventListener('click',()=>{todo=todo.filter(x=>!x.done);saveTodo();renderTodo()});renderTodo();
+function calculate(expression){if(!expression.trim()||!/^[\d+\-*/().%\s]+$/.test(expression))throw Error('Invalid expression');const result=Function('"use strict";return ('+expression+')')();if(typeof result!=='number'||!Number.isFinite(result))throw Error('Invalid result');return Number(result.toFixed(10)).toString()}
+let calcExpression='';let calcFresh=false;
+function updateCalc(){ $('calc-display').textContent=calcExpression||'0'; }
+function calcPress(key){if(key==='clear'){calcExpression='';calcFresh=false;updateCalc();return}if(key==='back'){calcExpression=calcExpression.slice(0,-1);updateCalc();return}if(key==='='){try{calcExpression=calculate(calcExpression);calcFresh=true}catch(e){calcExpression='ERROR';calcFresh=true}updateCalc();return}if(calcExpression==='ERROR'||calcFresh&&/[\d.]/.test(key)){calcExpression='';calcFresh=false}else if(calcFresh&&/[+*/%-]/.test(key)){calcFresh=false}calcExpression+=key;updateCalc()}
+document.querySelectorAll('[data-calc]').forEach(b=>b.addEventListener('click',()=>calcPress(b.dataset.calc)));
+const themes={green:['#4dff88','#1c6b38'],amber:['#ffb000','#7a5500'],blue:['#5cc8ff','#1d5677'],red:['#ff5c5c','#7a2222']};
+function theme(n){const[f,m]=themes[n];document.documentElement.style.setProperty('--fg',f);document.documentElement.style.setProperty('--dim',m);set('theme',n)}if(themes[get('theme')])theme(get('theme'));
+let end=0;
+$('cmd').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const value=e.target.value.trim();e.target.value='';if(!value)return;print('> '+value);const [command,...rest]=value.split(/\s+/);const arg=rest.join(' ');const k=command.toLowerCase();
+if(k==='help')print('notes | clock | school | web | list | add <task> | done <number>\ncalc = open calculator; calc <math> = calculate\nfocus <minutes> | stop | date | clear\ntheme green|amber|blue|red | matrix | name <text>');
+else if(k==='name'&&arg){name=arg;set('name',arg);$('title').textContent=arg;print('name updated')}
+else if(k==='notes')show('notes');else if(k==='clock')show('clk');else if(k==='school')show('apps');else if(k==='web')show('web');else if(k==='list'||k==='todo'){renderTodo();show('todo')}
+else if(k==='add'&&arg){todo.push({text:arg,done:false});saveTodo();renderTodo();print('added: '+arg)}
+else if(k==='done'&&/^\d+$/.test(arg)&&todo[Number(arg)-1]){todo[Number(arg)-1].done=true;saveTodo();renderTodo();print('completed item '+arg)}
+else if(k==='calc'){if(!arg){show('calc')}else{try{print('= '+calculate(arg))}catch(err){print('invalid calculation')}}}
+else if(k==='date')print(new Date().toString());else if(k==='focus'&&Number(arg)>0){end=Date.now()+Number(arg)*60000;print('focus timer started')}else if(k==='stop'){end=0;print('focus timer stopped')}
+else if(k==='theme'&&themes[arg]){theme(arg);print('theme set to '+arg)}else if(k==='clear')$('out').textContent='';else if(k==='matrix')matrix();else print('unknown command — type help');
+});
+$('webform').addEventListener('submit',e=>{e.preventDefault();const value=$('url').value.trim();if(!value)return;const target=/^https?:\/\//i.test(value)?value:/^[\w-]+\.[a-z]{2,}([/:?#].*)?$/i.test(value)?'https://'+value:'https://duckduckgo.com/?q='+encodeURIComponent(value);window.open(target,'_blank','noopener');});
+function matrix(){const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;z-index:10;background:#000';document.body.append(c);c.width=innerWidth;c.height=innerHeight;const x=c.getContext('2d'),y=Array(Math.ceil(c.width/14)).fill(0);const timer=setInterval(()=>{x.fillStyle='rgba(0,0,0,.08)';x.fillRect(0,0,c.width,c.height);x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--fg');x.font='14px monospace';y.forEach((v,i)=>{x.fillText(String.fromCharCode(33+Math.random()*90),i*14,v);y[i]=v>c.height&&Math.random()>.97?0:v+14})},50);c.addEventListener('click',()=>{clearInterval(timer);c.remove()},{once:true})}
+addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelector('canvas')?.click();show('term')}});
+function tick(){const now=new Date();const left=Math.ceil((end-Date.now())/1000);if(end&&left<=0){end=0;print('*** focus complete — take a break ***');show('term')}$('time').textContent=(end?'FOCUS '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' · ':'')+now.toLocaleTimeString();$('clock').textContent=now.toLocaleTimeString()}
+tick();setInterval(tick,1000);['[ OK ] power core','[ OK ] interface','[ OK ] local storage','welcome to '+name,'type help'].forEach((line,i)=>setTimeout(()=>print(line),i*250));
+</script>
+</body></html>
