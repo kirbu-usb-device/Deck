@@ -1,0 +1,89 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>DECK OS</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="A green hacker-style fake desktop for a homemade cyberdeck. It has a boot screen, a toy terminal, saved notes, a clock and links to school apps.">
+<style>
+:root{--bg:#020a04;--fg:#4dff88;--dim:#1c6b38;box-sizing:border-box;color-scheme:dark;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:14px ui-monospace,Menlo,monospace;display:flex;flex-direction:column}
+header,nav{display:flex;gap:8px;justify-content:space-between;padding:6px 10px;border:solid var(--dim);border-width:0 0 1px}
+nav{border-width:1px 0 0;justify-content:flex-start;flex-wrap:wrap}
+main{flex:1;min-height:0;padding:8px}
+section{display:none;height:100%;overflow:auto;border:1px solid var(--fg);padding:8px;box-sizing:border-box}
+section.on{display:block}
+button,a{font:inherit;color:var(--fg);background:none;border:1px solid var(--dim);padding:5px 10px;text-decoration:none}
+input,textarea{font:16px ui-monospace,Menlo,monospace;background:none;color:var(--fg);border:0;outline:0;width:100%}
+textarea{height:100%;resize:none}
+#out{white-space:pre-wrap}
+#clock{font-size:12vw;text-align:center;margin-top:8vh}
+a{display:inline-block;margin:4px}
+</style></head><body>
+<header><b id="title">DECK OS</b><span id="time"></span></header>
+<main>
+<section id="term" class="on"><div id="out"></div><div style="display:flex">&gt;&nbsp;<input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command"></div></section>
+<section id="notes"><textarea id="pad" placeholder="type notes here..." aria-label="notes"></textarea></section>
+<section id="clk"><div id="clock"></div></section>
+<section id="apps"><a href="https://classroom.google.com" target="_blank">CLASSROOM</a><a href="https://docs.google.com" target="_blank">DOCS</a><a href="https://drive.google.com" target="_blank">DRIVE</a><a href="https://slides.google.com" target="_blank">SLIDES</a><a href="https://mail.google.com" target="_blank">MAIL</a><a href="https://wikipedia.org" target="_blank">WIKI</a></section>
+<section id="web"><input id="url" type="search" enterkeyhint="go" autocapitalize="off" placeholder="search or type a site..." aria-label="search or address"><p><a id="go" href="https://duckduckgo.com" target="_blank" rel="noopener">GO</a></p></section>
+</main>
+<nav><button data-w="term">TERMINAL</button><button data-w="notes">NOTES</button><button data-w="clk">CLOCK</button><button data-w="apps">SCHOOL</button><button data-w="web">WEB</button></nav>
+<script>
+const $=id=>document.getElementById(id);
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let name=get('name')||'DECK OS';
+const print=t=>{$('out').textContent+=t+'\n';$('term').scrollTop=1e6};
+const show=w=>document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===w));
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.w));
+$('title').textContent=name;
+$('pad').value=get('notes')||'';
+$('pad').oninput=()=>set('notes',$('pad').value);
+['[ OK ] power core','[ OK ] keyboard link','[ OK ] display','welcome to '+name,'type help'].forEach((l,i)=>setTimeout(()=>print(l),i*350));
+$('cmd').onkeydown=e=>{
+  if(e.key!=='Enter')return;
+  const v=e.target.value.trim(),[c,...r]=v.split(' '),a=r.join(' ');e.target.value='';
+  print('> '+v);
+  const k=c.toLowerCase();
+  if(k==='help')print('notes clock school web date clear\nadd <task> | list | done <number>\nfocus <minutes> | stop\ncalc <math>\ntheme green|amber|blue|red\nmatrix | name <text>');
+  else if(k==='name'&&a){name=a;set('name',a);$('title').textContent=a;print('renamed')}
+  else if(k==='notes')show('notes');
+  else if(k==='clock')show('clk');
+  else if(k==='school')show('apps');
+  else if(k==='date')print(new Date().toString());
+  else if(k==='web')show('web');
+  else if(k==='add'&&a){todo.push(a);save();list()}
+  else if(k==='list')list();
+  else if(k==='done'&&todo[a-1]){todo.splice(a-1,1);save();list()}
+  else if(k==='calc')calc(a);
+  else if(k==='focus'&&+a>0){end=Date.now()+a*60000;print('focus started')}
+  else if(k==='stop'){end=0;print('timer stopped')}
+  else if(k==='theme'&&themes[a]){theme(a);print('theme set')}
+  else if(k==='matrix')matrix();
+  else if(k==='clear')$('out').textContent='';
+  else if(k)print('unknown command');
+};
+$('url').oninput=()=>{const v=$('url').value.trim();$('go').href=/^https?:\/\//i.test(v)?v:/^[^\s]+\.[a-z]{2,}(\/\S*)?$/i.test(v)?'https://'+v:'https://duckduckgo.com/?q='+encodeURIComponent(v)};
+$('url').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+let todo=[];try{todo=JSON.parse(get('todo'))||[]}catch(e){}
+let end=0;
+const save=()=>set('todo',JSON.stringify(todo));
+const list=()=>print(todo.length?todo.map((t,i)=>(i+1)+'. '+t).join('\n'):'nothing to do');
+const calc=x=>{let v;try{if(/^[\d+\-*/(). ]+$/.test(x))v=Function('return '+x)()}catch(e){}print(Number.isFinite(v)?'= '+v:'try: calc (12+3)*4')};
+const themes={green:['#4dff88','#1c6b38'],amber:['#ffb000','#7a5500'],blue:['#5cc8ff','#1d5677'],red:['#ff5c5c','#7a2222']};
+function theme(n){const[f,m]=themes[n],st=document.documentElement.style;st.setProperty('--fg',f);st.setProperty('--dim',m);set('theme',n)}
+if(themes[get('theme')])theme(get('theme'));
+function matrix(){
+  const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;background:#000';document.body.append(c);
+  c.width=innerWidth;c.height=innerHeight;const x=c.getContext('2d'),y=Array(Math.ceil(c.width/14)).fill(0);
+  const t=setInterval(()=>{x.fillStyle='rgba(0,0,0,.08)';x.fillRect(0,0,c.width,c.height);x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--fg');x.font='14px monospace';
+    y.forEach((v,i)=>{x.fillText(String.fromCharCode(33+Math.random()*90),i*14,v);y[i]=v>c.height&&Math.random()>.97?0:v+14})},50);
+  c.onclick=()=>{clearInterval(t);c.remove()};
+}
+addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelector('canvas')?.click();show('term')}});
+const tick=()=>{const t=new Date().toLocaleTimeString();const left=Math.ceil((end-Date.now())/1000);
+  if(end&&left<=0){end=0;print('*** focus done, take a break ***');show('term')}
+  $('time').textContent=(end?'FOCUS '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+'  ':'')+t;$('clock').textContent=t};
+tick();setInterval(tick,1000);
+</script></body></html>
