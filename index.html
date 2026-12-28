@@ -7,76 +7,20 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#17191c">
 <title>DECK OS</title>
-
 <style>
 :root{--bg:#17191c;--fg:#f0a34a;--dim:#45494f;--panel:#22262b;--green:#70d69a;color-scheme:dark;box-sizing:border-box}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:radial-gradient(ellipse at 50% -20%,#343941 0%,var(--bg) 58%);color:#e8e8e8;font:14px ui-monospace,SFMono-Regular,Menlo,monospace;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-header,nav{display:flex;gap:7px;align-items:center;padding:9px 10px;border-bottom:1px solid #08090a;background:#101215}
-header{justify-content:space-between;box-shadow:0 2px 12px #0008;flex:0 0 auto}
-header b{letter-spacing:1px;color:#f3f3f3}
-#time{font-size:11px;color:#bfc3c8}
-main{flex:1;min-height:0;padding:8px;overflow:hidden}
-section{display:none;height:100%;min-height:0;overflow:auto;border:1px solid #41464d;border-radius:9px;padding:14px;background:linear-gradient(145deg,#252a30,#1d2126);box-shadow:0 8px 25px #0005}
-section.on{display:block}
-nav{flex:0 0 auto;border-top:1px solid #090a0c;border-bottom:0;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:8px 9px max(8px,env(safe-area-inset-bottom));scrollbar-width:thin;background:#111418}
-button,a{font:inherit;color:#f2b36c;background:linear-gradient(#343a42,#292e35);border:1px solid #555c65;border-radius:7px;padding:9px 11px;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
-button:hover,a:hover{background:#414852;border-color:#d28b3c}
-button:active,a:active{background:#65451f;transform:translateY(1px)}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #e5a14b;outline-offset:2px}
-input,textarea{font:16px ui-monospace,Menlo,monospace;background:#15181c;color:#f2f2f2;border:1px solid #555c65;border-radius:7px;padding:10px;outline:none;width:100%;min-width:0}
-textarea{height:100%;resize:none}
-h2{font-size:14px;letter-spacing:1.5px;margin:0 0 14px;color:#f0ad60}
-.muted{color:var(--dim)}
-.row{display:flex;gap:7px;align-items:center}
-.row input{flex:1}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.grid a{display:block;text-align:center;padding:15px 5px}
-.hint{font-size:12px;color:#a4abb3;line-height:1.6}
-#out{white-space:pre-wrap;line-height:1.5;margin-bottom:10px;min-height:60px}
-#cmd{border:0;border-top:1px solid var(--dim);border-radius:0;padding:12px 4px;background:transparent}
-#clock{font-size:clamp(42px,13vw,80px);text-align:center;margin-top:15vh;letter-spacing:2px}
-.todo-item{display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--dim);padding:10px 2px}
-.todo-item input{width:18px;height:18px;accent-color:var(--fg);flex:none}
-.todo-item span{flex:1;overflow-wrap:anywhere}
-.todo-item.done span{text-decoration:line-through;color:var(--dim)}
-.delete{padding:4px 9px}
-.calc-display{font-size:30px;text-align:right;margin:15px 0;padding:14px 8px;border:1px solid var(--dim);min-height:65px;overflow-wrap:anywhere}
-.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.calc-grid button{font-size:20px;padding:15px 5px}
-.wide{grid-column:span 2}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:radial-gradient(ellipse at 50% -20%,#343941 0%,var(--bg) 58%);color:#e8e8e8;font:14px ui-monospace,SFMono-Regular,Menlo,monospace;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+header,nav{display:flex;gap:7px;align-items:center;padding:9px 10px;border-bottom:1px solid #08090a;background:#101215}header{justify-content:space-between;box-shadow:0 2px 12px #0008}header b{letter-spacing:1px;color:#f3f3f3}#time{font-size:11px;color:#bfc3c8}main{flex:1;min-height:0;padding:8px}section{display:none;height:100%;overflow:auto;border:1px solid #41464d;border-radius:9px;padding:14px;background:linear-gradient(145deg,#252a30,#1d2126);box-shadow:0 8px 25px #0005}section.on{display:block}nav{border-top:1px solid #090a0c;border-bottom:0;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:8px 9px max(8px,env(safe-area-inset-bottom));scrollbar-width:thin;background:#111418}
+button,a{font:inherit;color:#f2b36c;background:linear-gradient(#343a42,#292e35);border:1px solid #555c65;border-radius:7px;padding:9px 11px;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}button:hover,a:hover{background:#414852;border-color:#d28b3c}button:active,a:active{background:#65451f;transform:translateY(1px)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #e5a14b;outline-offset:2px}input,textarea{font:16px ui-monospace,Menlo,monospace;background:#15181c;color:#f2f2f2;border:1px solid #555c65;border-radius:7px;padding:10px;outline:none;width:100%;min-width:0}textarea{height:100%;resize:none}h2{font-size:14px;letter-spacing:1.5px;margin:0 0 14px;color:#f0ad60}.muted{color:var(--dim)}.row{display:flex;gap:7px;align-items:center}.row input{flex:1}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.grid a{display:block;text-align:center;padding:15px 5px}.hint{font-size:12px;color:#a4abb3;line-height:1.6}#out{white-space:pre-wrap;line-height:1.5;margin-bottom:10px;min-height:60px}#cmd{border:0;border-top:1px solid var(--dim);border-radius:0;padding:12px 4px;background:transparent}#clock{font-size:clamp(42px,13vw,80px);text-align:center;margin-top:15vh;letter-spacing:2px}.todo-item{display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--dim);padding:10px 2px}.todo-item input{width:18px;height:18px;accent-color:var(--fg);flex:none}.todo-item span{flex:1;overflow-wrap:anywhere}.todo-item.done span{text-decoration:line-through;color:var(--dim)}.delete{padding:4px 9px}.calc-display{font-size:30px;text-align:right;margin:15px 0;padding:14px 8px;border:1px solid var(--dim);min-height:65px;overflow-wrap:anywhere}.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.calc-grid button{font-size:20px;padding:15px 5px}.wide{grid-column:span 2}
 
 /* SCHOOL SYSTEMS */
-.panel{border:1px solid #454b53;border-radius:8px;padding:10px;margin:10px 0;background:#191d22}
-.panel h3{font-size:12px;letter-spacing:1.5px;margin:0 0 9px}
-.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
-.field-grid>*{min-width:0}
-.field-grid .full{grid-column:1/-1}
-.field-grid textarea{height:90px}
-.field-grid select,.field-grid input,.field-grid textarea,select{font:16px ui-monospace,Menlo,monospace;background:#15181c;color:#f2f2f2;border:1px solid #555c65;border-radius:7px;padding:9px;min-width:0;width:100%}
-.entry{border-bottom:1px solid var(--dim);padding:10px 2px;display:flex;gap:9px;align-items:flex-start}
-.entry-main{flex:1;min-width:0}
-.entry small{display:block;color:var(--dim);margin-top:4px;line-height:1.5}
-.entry.overdue strong{color:#ff5c5c}
-.entry.done strong{text-decoration:line-through;color:var(--dim)}
-.entry button{padding:5px 8px}
-.tag{font-size:10px;border:1px solid var(--dim);padding:2px 5px;margin-left:5px}
-.subject-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.subject-tabs button.active{background:var(--dim)}
-#notebook-text{min-height:220px;height:45vh}
-#flash-question{font-size:19px;min-height:110px;display:grid;place-items:center;text-align:center;padding:16px;border:1px solid var(--dim);margin:12px 0;overflow-wrap:anywhere}
-.statline{display:flex;justify-content:space-between;gap:8px;color:var(--dim);font-size:11px;margin:8px 0}
-.timer-big{text-align:center;font-size:clamp(38px,12vw,64px);margin:22px 0}
-.nav-school{border-color:var(--fg)}
-#grade-list .entry{border-color:#454b53}
-.status-line{color:#a4abb3}
-.grid button{min-height:52px}
-.button-like{display:inline-block;border:1px solid #555c65;border-radius:7px;padding:9px 11px;background:#343a42;color:#f2b36c}
-.file-input{display:block!important}
-.entry{border-color:#454b53}
+.panel{border:1px solid #454b53;border-radius:8px;padding:10px;margin:10px 0;background:#191d22}.panel h3{font-size:12px;letter-spacing:1.5px;margin:0 0 9px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}.field-grid>*{min-width:0}.field-grid .full{grid-column:1/-1}.field-grid textarea{height:90px}.field-grid select,.field-grid input,.field-grid textarea,select{font:14px ui-monospace,Menlo,monospace;background:#15181c;color:#f2f2f2;border:1px solid #555c65;border-radius:7px;padding:9px;min-width:0;width:100%}.entry{border-bottom:1px solid var(--dim);padding:10px 2px;display:flex;gap:9px;align-items:flex-start}.entry-main{flex:1;min-width:0}.entry small{display:block;color:var(--dim);margin-top:4px;line-height:1.5}.entry.overdue strong{color:#ff5c5c}.entry.done strong{text-decoration:line-through;color:var(--dim)}.entry button{padding:5px 8px}.tag{font-size:10px;border:1px solid var(--dim);padding:2px 5px;margin-left:5px}.subject-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.subject-tabs button.active{background:var(--dim)}#notebook-text{min-height:220px;height:45vh}#flash-question{font-size:19px;min-height:110px;display:grid;place-items:center;text-align:center;padding:16px;border:1px solid var(--dim);margin:12px 0;overflow-wrap:anywhere}.statline{display:flex;justify-content:space-between;gap:8px;color:var(--dim);font-size:11px;margin:8px 0}.timer-big{text-align:center;font-size:clamp(38px,12vw,64px);margin:22px 0}.nav-school{border-color:var(--fg)}
 
-/* MULTI-TAB BROWSER */
+#grade-list .entry{border-color:#454b53}.status-line{color:#a4abb3}.grid button{min-height:52px}.button-like{display:inline-block;border:1px solid #555c65;border-radius:7px;padding:9px 11px;background:#343a42;color:#f2b36c}.file-input{display:block!important}.entry{border-color:#454b53}
+@media(hover:hover) and (pointer:fine){button,a{cursor:pointer}button:hover,a:hover{box-shadow:0 2px 10px #0007}}
+@media(max-width:430px){main{padding:7px}section{padding:11px}.grid{gap:7px}.grid button{padding:10px 4px;font-size:12px}nav button{white-space:nowrap;font-size:11px;padding:8px 10px}}
+
+/* DECK OS MULTI-TAB BROWSER */
 .browser-tabs{display:flex;gap:6px;overflow-x:auto;padding:7px 1px 10px;min-height:48px;scrollbar-width:thin}
 .browser-tab{display:flex;align-items:center;gap:8px;flex:none;max-width:190px;padding:8px 9px;border-radius:7px 7px 3px 3px;background:#171a1e;color:#b9c0c8;border:1px solid #454b53;font-size:11px}
 .browser-tab.active{background:#3a3024;border-color:var(--fg);color:#ffe0b5}
@@ -88,1568 +32,201 @@ h2{font-size:14px;letter-spacing:1.5px;margin:0 0 14px;color:#f0ad60}
 #browser-frame{width:100%;height:100%;border:0;background:var(--bg)}
 .browser-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;color:#c9cdd2;background:linear-gradient(145deg,#252a30,#171a1e)}
 .browser-empty.hidden{display:none}
-.browser-fallback-title{color:#f0ad60;font-size:14px;letter-spacing:1.5px}
-.browser-fallback-copy{max-width:440px;line-height:1.7;color:#b9c0c8;font-size:12px}
-.browser-fallback-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.browser-fallback-actions a{display:inline-block}
-.browser-fallback-note{font-size:10px;color:#858d96;line-height:1.5}
-.browser-frame-wrap.is-fallback #browser-frame{display:none}
 .browser-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px}
 .browser-bottom .hint{font-size:10px}
 .browser-bottom button{white-space:nowrap;font-size:11px;padding:8px}
+@media(max-width:430px){.browser-controls{align-items:stretch}.browser-controls>#browser-new{padding:8px 7px;font-size:11px}.browser-tab{max-width:155px}.browser-frame-wrap{height:calc(100% - 185px)}.browser-bottom{align-items:flex-start;flex-direction:column}}
 
-/* GENERAL SMALL-SCREEN TUNING */
-@media(max-width:430px){
- main{padding:7px}
- section{padding:11px}
- .grid{gap:7px}
- .grid button{padding:10px 4px;font-size:12px}
- nav button{white-space:nowrap;font-size:11px;padding:8px 10px}
- .browser-controls{align-items:stretch}
- .browser-controls>#browser-new{padding:8px 7px;font-size:11px}
- .browser-tab{max-width:155px}
- .browser-frame-wrap{height:calc(100% - 185px)}
- .browser-bottom{align-items:flex-start;flex-direction:column}
-}
 
-/* LANDSCAPE WORKSPACE */
+/* BOTTOM APP DOCK + LANDSCAPE FIT */
+html,body{height:100%;min-height:100%;}
+body{height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:env(safe-area-inset-top,0) 0 0;}
+header{flex:0 0 auto;}
+main{flex:1 1 0;min-height:0;min-width:0;overflow:hidden;padding:8px 8px 6px;}
+main section{height:100%;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
+main section.on{display:block;}
+nav{position:relative;z-index:30;flex:0 0 auto;align-self:stretch;width:100%;min-width:0;min-height:54px;max-height:calc(62px + env(safe-area-inset-bottom,0px));margin:0;padding:6px 8px max(7px,env(safe-area-inset-bottom,0px));gap:6px;align-items:center;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x;}
+nav button{flex:0 0 auto;white-space:nowrap;font-size:11px;line-height:1.1;padding:8px 10px;min-height:34px;}
+input,select,textarea{font-size:16px!important;}
 @media(orientation:landscape){
- body{
-  padding-left:env(safe-area-inset-left,0);
-  padding-right:env(safe-area-inset-right,0);
- }
- header{padding:5px 12px;min-height:32px}
- header b{font-size:12px}
- #time{font-size:10px}
- main{padding:6px 8px}
- section{padding:10px 12px}
- section h2{margin-bottom:7px}
- .hint{line-height:1.4}
- .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
- .grid a{padding:10px 5px}
- .grid button{min-height:40px;padding:8px 5px;font-size:11px}
- nav{gap:5px;padding:6px 8px max(6px,env(safe-area-inset-bottom))}
- nav button{white-space:nowrap;flex:0 0 auto;font-size:10px;padding:7px 9px}
- #clock{margin-top:5vh;font-size:clamp(40px,10vw,70px)}
- #notebook-text{height:52vh;min-height:120px}
- .panel{margin:6px 0;padding:8px}
- .field-grid{gap:6px;margin:6px 0}
- .field-grid textarea{height:65px}
- .entry{padding:7px 2px}
- .todo-item{padding:7px 2px}
- .timer-big{margin:8px 0;font-size:clamp(32px,8vw,54px)}
- .browser-tabs{min-height:36px;padding:4px 1px 6px}
- .browser-tab{padding:6px 8px}
- .browser-controls{margin-bottom:6px}
- .browser-frame-wrap{height:auto;min-height:0;flex:1}
- .browser-bottom{padding-top:5px}
- .browser-bottom button{padding:6px 8px}
+  main{padding:6px 8px 5px;}
+  section{padding:10px;}
+  section h2{margin-bottom:8px;}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
+  .grid a,.grid button{padding:10px 5px;min-height:38px;font-size:11px;}
+  .field-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+  .field-grid .full{grid-column:1/-1;}
+  .panel{padding:8px;margin:7px 0;}
+  .browser-tabs{min-height:38px;padding:4px 1px 6px;}
+  .browser-tab{padding:6px 8px;}
+  .browser-controls{margin-bottom:6px;}
+  #web.on{display:flex;flex-direction:column;min-height:0;}
+  #web .browser-frame-wrap{flex:1 1 0;height:auto;min-height:70px;}
+  #web .browser-bottom{flex:0 0 auto;padding-top:5px;}
+  #term.on{display:flex;flex-direction:column;min-height:0;}
+  #term #out{flex:1 1 0;min-height:0;overflow:auto;margin-bottom:5px;}
+  #term .row{flex:0 0 auto;}
+  #notes.on{display:flex;flex-direction:column;min-height:0;}
+  #notes #pad{flex:1 1 0;min-height:0;height:auto;}
+  #notebooks.on{display:flex;flex-direction:column;min-height:0;}
+  #notebooks .panel{flex:1 1 0;min-height:0;display:flex;flex-direction:column;}
+  #notebook-text{flex:1 1 0;min-height:80px;height:auto;}
+  #clock{margin-top:5vh;font-size:clamp(36px,10vw,64px);}
+  .timer-big{margin:10px 0;font-size:clamp(30px,8vw,48px);}
+  #flash-question{min-height:70px;margin:7px 0;padding:10px;}
 }
-
-/* LANDSCAPE PHONE: compact height and side-by-side work areas */
 @media(orientation:landscape) and (max-height:500px){
- header{min-height:29px;padding:3px 10px}
- main{padding:5px 7px}
- section{padding:8px 10px}
- section h2{font-size:12px;margin-bottom:5px}
- .hint{font-size:10px}
- .panel h3{font-size:10px}
- nav{padding:4px 7px max(4px,env(safe-area-inset-bottom));gap:4px}
- nav button{font-size:9px;padding:6px 8px}
- .grid{gap:5px}
- .grid button{min-height:34px;padding:6px 3px;font-size:10px}
- .grid a{padding:8px 4px;font-size:10px}
- .panel{padding:7px;margin:5px 0}
- .field-grid{gap:5px}
- .field-grid input,.field-grid select,.field-grid textarea{padding:7px;font-size:16px}
- .field-grid textarea{height:55px}
- .entry{padding:6px 2px}
- .entry small{font-size:10px}
- .statline{font-size:9px;margin:5px 0}
- #clock{margin-top:3vh;font-size:clamp(34px,8vw,58px)}
- #notebook-text{height:48vh;min-height:100px}
- .browser-tabs{min-height:32px;padding:3px 1px 5px}
- .browser-tab{font-size:10px;padding:5px 7px}
- .browser-controls{gap:5px;margin-bottom:5px}
- .browser-controls button{padding:6px 8px}
- .browser-controls input{padding:7px;font-size:16px}
- .browser-frame-wrap{min-height:100px}
- .browser-bottom{padding-top:4px}
- .browser-bottom .hint{font-size:9px}
- .browser-bottom button{font-size:9px;padding:5px 7px}
+  header{padding:5px 9px;min-height:30px;}
+  #time{font-size:10px;}
+  main{padding:4px 7px 4px;}
+  section{padding:8px;}
+  nav{min-height:48px;padding:4px 7px max(5px,env(safe-area-inset-bottom,0px));gap:4px;}
+  nav button{font-size:10px;padding:7px 8px;min-height:30px;}
+  h2{font-size:12px;margin-bottom:6px;}
+  .hint{font-size:10px;line-height:1.35;}
+  button,a{padding:7px 9px;}
+  .panel{padding:7px;margin:6px 0;}
+  .field-grid{gap:5px;margin:5px 0;}
+  .browser-tabs{min-height:32px;padding:2px 1px 4px;}
+  .browser-controls{gap:5px;margin-bottom:4px;}
+  .browser-bottom{padding-top:4px;}
+  #clock{margin-top:2vh;}
+  .timer-big{margin:6px 0;}
 }
 
-/* LANDSCAPE TERMINAL */
-@media(orientation:landscape){
- #term.on{display:flex;flex-direction:column}
- #term #out{flex:1;min-height:0;overflow:auto;margin-bottom:5px}
- #term>.row{flex:0 0 auto}
- #cmd{padding:8px 4px}
-}
-
-/* LANDSCAPE NOTES */
-@media(orientation:landscape){
- #notes.on{display:flex;flex-direction:column}
- #notes #pad{flex:1;min-height:0;height:auto}
-}
-
-/* LANDSCAPE BROWSER */
-@media(orientation:landscape){
- #web.on{display:flex;flex-direction:column;overflow:hidden}
- #web>h2,#web>p{flex:0 0 auto}
- #web .browser-tabs{flex:0 0 auto}
- #web .browser-controls{flex:0 0 auto}
- #web .browser-frame-wrap{flex:1 1 auto;min-height:80px;height:auto}
- #web .browser-bottom{flex:0 0 auto}
-}
-
-/* LANDSCAPE CALCULATOR: display beside keypad */
-@media(orientation:landscape) and (max-height:500px){
- #calc.on{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);grid-template-rows:auto 1fr auto;gap:5px;align-items:stretch}
- #calc>h2{grid-column:1/-1;margin:0}
- #calc>.calc-display{grid-column:1;grid-row:2;align-self:stretch;display:flex;align-items:center;justify-content:flex-end;font-size:clamp(22px,5vw,34px);margin:0;min-height:0}
- #calc>.calc-grid{grid-column:2;grid-row:2;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
- #calc>.calc-grid button{font-size:clamp(14px,3vw,20px);padding:4px 3px;min-height:0}
- #calc>p{grid-column:1/-1;margin:0}
-}
-
-/* LANDSCAPE STUDY MODE */
-@media(orientation:landscape) and (max-height:500px){
- #study.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:5px;align-content:stretch}
- #study>h2,#study>p.hint:first-of-type,#study-message{grid-column:1/-1}
- #study>h2{margin:0}
- #study>.panel{margin:0;min-width:0}
- #study>.panel:first-of-type{grid-column:1;grid-row:3}
- #study>.panel:last-of-type{grid-column:2;grid-row:3}
- #study .timer-big{font-size:clamp(27px,6vw,44px);margin:5px 0}
- #study .row{gap:5px}
- #study .row button{flex:1;padding:6px 3px;font-size:10px}
- #study-message{margin:0}
-}
-
-/* LANDSCAPE ASSIGNMENTS */
-@media(orientation:landscape) and (max-height:500px){
- #assign.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:5px;align-content:stretch}
- #assign>h2,#assign>p.hint,#assign>.statline{grid-column:1/-1;margin:0}
- #assign>h2{grid-row:1}
- #assign>p.hint{grid-row:2}
- #assign>form{grid-column:1;grid-row:3/5;align-self:start}
- #assign>.statline{grid-row:3;grid-column:2}
- #assign>#assignment-list{grid-column:2;grid-row:4;min-height:0;overflow:auto}
-}
-
-/* LANDSCAPE SCHEDULE */
-@media(orientation:landscape) and (max-height:500px){
- #schedule.on{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);grid-template-rows:auto auto 1fr;gap:5px;align-content:stretch}
- #schedule>h2,#schedule>p.hint{grid-column:1/-1;margin:0}
- #schedule>form{grid-column:1;grid-row:3;align-self:start}
- #schedule>#schedule-list{grid-column:2;grid-row:3;min-height:0;overflow:auto}
-}
-
-/* LANDSCAPE GRADEBOOK */
-@media(orientation:landscape) and (max-height:500px){
- #grades.on{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);grid-template-rows:auto auto 1fr;gap:6px;align-content:stretch}
- #grades>h2,#grades>p.hint{grid-column:1/-1;margin:0}
- #grades>.panel{grid-column:1;grid-row:3;align-self:start}
- #grades>#grade-list{grid-column:2;grid-row:3;min-height:0;overflow:auto}
-}
-
-/* LANDSCAPE NOTEBOOKS */
-@media(orientation:landscape) and (max-height:500px){
- #notebooks.on{display:flex;flex-direction:column;gap:5px;overflow:hidden}
- #notebooks>h2,#notebooks>p{flex:0 0 auto;margin:0}
- #notebooks>#subject-tabs{flex:0 0 auto;margin:2px 0}
- #notebooks>#subject-new{flex:0 0 auto;width:45%}
- #notebooks>#subject-add{flex:0 0 auto;align-self:flex-start}
- #notebooks>.panel{flex:1;min-height:0;display:flex;flex-direction:column;margin:0}
- #notebooks .statline{flex:0 0 auto}
- #notebooks #notebook-text{flex:1;min-height:0;height:auto}
-}
-
-/* LANDSCAPE FLASHCARDS */
-@media(orientation:landscape) and (max-height:500px){
- #flashcards.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;gap:5px;align-content:stretch}
- #flashcards>h2,#flashcards>p.hint:first-of-type{grid-column:1/-1;margin:0}
- #flashcards>form{grid-column:1;grid-row:3;min-height:0;overflow:auto;margin:0}
- #flashcards>.statline{grid-column:2;grid-row:3;align-self:start;margin:0}
- #flashcards>#flash-question{grid-column:2;grid-row:3;align-self:center;margin:30px 0 0;min-height:80px;font-size:16px}
- #flashcards>#flash-side{grid-column:2;grid-row:4;margin:0}
- #flashcards>.row{grid-column:2;grid-row:5;gap:4px}
- #flashcards>.row button{flex:1;padding:6px 3px;font-size:10px}
-}
-
-/* LANDSCAPE HOME DESKTOP */
-@media(orientation:landscape) and (max-height:500px){
- #home.on{overflow:auto}
- #home>.panel{margin:5px 0;padding:7px}
- #home #linux-clock{font-size:clamp(25px,6vw,38px)!important;margin:5px 0!important}
- #home .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
- #home .grid button{min-height:32px}
-}
-
-/* LANDSCAPE TODO LIST */
-@media(orientation:landscape) and (max-height:500px){
- #todo.on{display:flex;flex-direction:column;gap:5px;overflow:hidden}
- #todo>h2,#todo>p{flex:0 0 auto;margin:0}
- #todo>form{flex:0 0 auto}
- #todo>#todo-list{flex:1;min-height:0;overflow:auto}
- #todo>#clear-done{flex:0 0 auto;align-self:flex-start}
-}
-
-/* LANDSCAPE VAULT AND STATS */
-@media(orientation:landscape) and (max-height:500px){
- #vault.on{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;gap:6px;align-content:stretch}
- #vault>h2,#vault>p{grid-column:1/-1;margin:0}
- #vault>.panel{margin:0;align-self:start}
- #stats.on{display:block}
- #stats .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
 </style>
 </head>
-
 <body>
 <header><b id="title">DECK OS</b><span id="time"></span></header>
-
 <main>
-<section id="term">
- <div id="out"></div>
- <div class="row"><span>&gt;</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command" placeholder="type help"></div>
-</section>
+<section id="term"><div id="out"></div><div class="row"><span>&gt;</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command" placeholder="type help"></div></section>
+<section id="notes"><h2>NOTES</h2><textarea id="pad" placeholder="type notes here..."></textarea></section>
+<section id="clk"><div id="clock"></div><p class="hint" style="text-align:center">SYSTEM CLOCK</p></section>
+<section id="apps"><h2>SCHOOL / EXTERNAL APPS</h2><p class="hint">Tap an app to open its official website. These open as external pages because several providers, especially Google, block embedding inside other websites.</p><div class="grid">
+<a href="https://classroom.google.com/" target="_blank" rel="noopener">CLASSROOM ↗</a>
+<a href="https://docs.google.com/document/" target="_blank" rel="noopener">DOCS ↗</a>
+<a href="https://drive.google.com/" target="_blank" rel="noopener">DRIVE ↗</a>
+<a href="https://slides.google.com/" target="_blank" rel="noopener">SLIDES ↗</a>
+<a href="https://mail.google.com/" target="_blank" rel="noopener">GMAIL ↗</a>
+<a href="https://www.wikipedia.org/" target="_blank" rel="noopener">WIKIPEDIA ↗</a>
+</div></section>
+<section id="web"><h2>DECK BROWSER</h2><p class="hint">MULTI-TAB WEB ACCESS // TABS SAVE ON THIS DEVICE</p><div id="browser-tabs" class="browser-tabs" role="tablist" aria-label="Browser tabs"></div><div class="browser-controls"><button id="browser-new" type="button">＋ TAB</button><form id="webform" class="row browser-address"><input id="url" type="search" enterkeyhint="go" autocapitalize="off" spellcheck="false" placeholder="Search or enter a website address" aria-label="Search or website address"><button type="submit">GO ↗</button></form></div><div class="browser-frame-wrap"><iframe id="browser-frame" title="DECK OS browser" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; clipboard-read; clipboard-write"></iframe><div id="browser-empty" class="browser-empty"><strong>DECK BROWSER READY</strong><span>Open a website or search the web.</span><span class="hint">Some websites block embedded viewing. Use OPEN EXTERNALLY if one won't load.</span></div></div><div class="browser-bottom"><span id="browser-status" class="hint">LOCAL TAB SESSION // SAVED ON THIS DEVICE</span><button id="browser-external" type="button">OPEN EXTERNALLY ↗</button></div></section>
+<section id="todo"><h2> TASK LIST </h2><form id="todoform" class="row"><input id="todo-input" maxlength="180" placeholder="Add a task..." aria-label="New task"><button type="submit">ADD +</button></form><p id="todo-count" class="hint">0 ITEMS</p><div id="todo-list"></div><p class="hint">Items are saved on this device.</p><button id="clear-done" type="button">CLEAR COMPLETED</button></section>
+<section id="calc"><h2>CALCULATOR</h2><div id="calc-display" class="calc-display">0</div><div class="calc-grid">
+<button data-calc="clear">AC</button><button data-calc="back">⌫</button><button data-calc="%">%</button><button data-calc="/">÷</button>
+<button data-calc="7">7</button><button data-calc="8">8</button><button data-calc="9">9</button><button data-calc="*">×</button>
+<button data-calc="4">4</button><button data-calc="5">5</button><button data-calc="6">6</button><button data-calc="-">−</button>
+<button data-calc="1">1</button><button data-calc="2">2</button><button data-calc="3">3</button><button data-calc="+">+</button>
+<button data-calc="0" class="wide">0</button><button data-calc=".">.</button><button data-calc="=">=</button>
+</div><p class="hint">You can also type <b>calc 25*4</b> in TERMINAL.</p></section>
 
-<section id="notes">
- <h2>NOTES</h2>
- <textarea id="pad" placeholder="type notes here..."></textarea>
-</section>
+<section id="assign"><h2>ASSIGNMENT TRACKER</h2><p class="hint">LOCAL TASK DATABASE // SORTED BY DEADLINE</p><form id="assignment-form" class="panel"><h3>NEW ASSIGNMENT</h3><div class="field-grid"><input id="as-title" class="full" maxlength="120" placeholder="Assignment name" required><input id="as-class" placeholder="Class / subject"><input id="as-due" type="date" aria-label="Due date"><select id="as-priority"><option value="NORMAL">NORMAL PRIORITY</option><option value="HIGH">HIGH PRIORITY</option><option value="LOW">LOW PRIORITY</option></select><button class="full" type="submit">LOG ASSIGNMENT +</button></div></form><div class="statline"><span id="as-count">0 OPEN</span><span>DEADLINE ORDER</span></div><div id="assignment-list"></div></section>
+<section id="schedule"><h2>CLASS SCHEDULE</h2><p class="hint">WEEKLY TIMETABLE // STORED ON THIS DEVICE</p><form id="schedule-form" class="panel"><h3>ADD CLASS BLOCK</h3><div class="field-grid"><input id="sc-name" placeholder="Class name" required><input id="sc-room" placeholder="Room / location"><select id="sc-day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select><input id="sc-time" type="time" aria-label="Class time"><button class="full" type="submit">ADD TO SCHEDULE +</button></div></form><div id="schedule-list"></div></section>
+<section id="notebooks"><h2>CLASS NOTEBOOKS</h2><p class="hint">ONE SPACE PER SUBJECT // AUTO-SAVED</p><div id="subject-tabs" class="subject-tabs"></div><input id="subject-new" placeholder="New subject name"><button id="subject-add" type="button">CREATE NOTEBOOK +</button><div class="panel" style="margin-top:12px"><div class="statline"><span id="notebook-label">GENERAL</span><span>AUTO-SAVE ENABLED</span></div><textarea id="notebook-text" placeholder="Start writing class notes..."></textarea></div></section>
+<section id="flashcards"><h2>FLASHCARD LAB</h2><p class="hint">BUILD A DECK // TEST YOUR MEMORY</p><form id="flash-form" class="panel"><h3>NEW CARD</h3><div class="field-grid"><input id="fc-deck" placeholder="Deck / subject" value="General"><textarea id="fc-q" placeholder="Question / front" required></textarea><textarea id="fc-a" placeholder="Answer / back" required></textarea><button class="full" type="submit">SAVE FLASHCARD +</button></div></form><div class="statline"><span id="fc-count">0 CARDS</span><span id="fc-deck-label">GENERAL DECK</span></div><div id="flash-question">NO CARDS IN THIS DECK</div><p id="flash-side" class="hint" style="text-align:center">QUESTION SIDE</p><div class="row"><button id="fc-reveal" type="button">REVEAL</button><button id="fc-next" type="button">NEXT CARD →</button><button id="fc-shuffle" type="button">SHUFFLE</button></div></section>
+<section id="study"><h2>STUDY MODE</h2><p class="hint">FOCUS PROTOCOL // MINIMIZE DISTRACTIONS</p><div class="panel"><div class="statline"><span>SESSION TIMER</span><span id="study-state">STANDBY</span></div><div id="study-clock" class="timer-big">25:00</div><div class="row"><button data-min="25" type="button">25 MIN</button><button data-min="45" type="button">45 MIN</button><button data-min="60" type="button">60 MIN</button></div><div class="row" style="margin-top:8px"><button id="study-start" type="button">START</button><button id="study-pause" type="button">PAUSE</button><button id="study-reset" type="button">RESET</button></div></div><div class="panel"><h3>STUDY PROTOCOL</h3><p class="hint">01 // Pick one assignment<br>02 // Silence distractions<br>03 // Work until timer ends<br>04 // Take a short break<br>05 // Repeat</p></div><p id="study-message" class="hint">READY WHEN YOU ARE.</p></section>
 
-<section id="clk">
- <div id="clock"></div>
- <p class="hint" style="text-align:center">SYSTEM CLOCK</p>
-</section>
+<section id="home" class="on"><h2>DECK DESKTOP</h2><p class="hint">LINUX-INSPIRED WORKSPACE // LOCAL SESSION</p><div class="panel"><h3>WELCOME BACK</h3><div id="linux-clock" style="font-size:clamp(30px,9vw,54px);color:#f0ad60;margin:12px 0">--:--</div><div id="linux-date" class="hint"></div><div class="status-line" style="margin-top:12px">● SYSTEM ONLINE &nbsp; ● LOCAL STORAGE &nbsp; ● NETWORK STATUS AVAILABLE</div></div><div class="grid"><button data-open="term">TERMINAL</button><button data-open="assign">TASK MANAGER</button><button data-open="schedule">CALENDAR / CLASSES</button><button data-open="notebooks">NOTES</button><button data-open="flashcards">FLASHCARDS</button><button data-open="study">FOCUS MODE</button><button data-open="grades">GRADEBOOK</button><button data-open="vault">BACKUP VAULT</button><button data-open="stats">SYSTEM STATS</button><button data-open="ambient">AMBIENT DESKTOP</button></div><div class="panel"><h3>RECENT SYSTEM ACTIVITY</h3><div class="hint">DECK OS session ready. Your data stays in this browser unless you export a backup.</div></div></section>
+<section id="grades"><h2>GRADEBOOK</h2><p class="hint">SUBJECT RESULTS // LOCAL ONLY</p><div class="panel"><div id="grade-average" style="font-size:36px;color:#f0ad60">—</div><div class="hint">AVERAGE OF ENTERED SCORES</div></div><form id="grade-form" class="panel"><div class="field-grid"><input id="grade-subject" placeholder="Subject" required><input id="grade-label" placeholder="Test / assignment"><input id="grade-score" type="number" min="0" max="100" step="0.1" placeholder="Score %" required><button class="full" type="submit">SAVE GRADE +</button></div></form><div id="grade-list"></div></section>
+<section id="vault"><h2>BACKUP VAULT</h2><p class="hint">EXPORT OR RESTORE YOUR DECK OS DATA</p><div class="panel"><h3>EXPORT</h3><p class="hint">Download a JSON backup of DECK OS data, including notes, tasks, school tools and saved browser tabs.</p><button id="vault-export">EXPORT BACKUP ↓</button></div><div class="panel"><h3>RESTORE</h3><input id="vault-file" type="file" accept="application/json,.json"><button id="vault-import" style="margin-top:8px">RESTORE BACKUP ↑</button><p id="vault-status" class="hint">BACKUPS ARE STORED WHERE YOU SAVE THE FILE.</p></div></section>
+<section id="stats"><h2>SYSTEM STATS</h2><div class="grid"><div class="panel"><div id="stat-assign" style="font-size:28px;color:#f0ad60">0</div><small>ASSIGNMENTS</small></div><div class="panel"><div id="stat-classes" style="font-size:28px;color:#f0ad60">0</div><small>CLASS BLOCKS</small></div><div class="panel"><div id="stat-cards" style="font-size:28px;color:#f0ad60">0</div><small>FLASHCARDS</small></div><div class="panel"><div id="stat-notebooks" style="font-size:28px;color:#f0ad60">0</div><small>NOTEBOOKS</small></div></div><p class="hint">Counts are calculated from this device's local DECK OS records.</p></section>
+<section id="ambient"><h2>AMBIENT DESKTOP</h2><div class="panel" style="text-align:center;padding:35px 8px"><div id="ambient-clock" style="font-size:clamp(40px,12vw,72px);color:#f0ad60">--:--</div><div id="ambient-date" class="hint"></div><p class="hint">QUIET WORKSPACE // NO NOTIFICATIONS FROM DECK OS</p></div><button id="ambient-full">ENTER FULL SCREEN</button></section>
 
-<section id="apps">
- <h2>SCHOOL / EXTERNAL APPS</h2>
- <p class="hint">Tap an app to open its official website. These open as external pages because several providers, especially Google, block embedding inside other websites.</p>
- <div class="grid">
-  <a href="https://classroom.google.com/" target="_blank" rel="noopener">CLASSROOM ↗</a>
-  <a href="https://docs.google.com/document/" target="_blank" rel="noopener">DOCS ↗</a>
-  <a href="https://drive.google.com/" target="_blank" rel="noopener">DRIVE ↗</a>
-  <a href="https://slides.google.com/" target="_blank" rel="noopener">SLIDES ↗</a>
-  <a href="https://mail.google.com/" target="_blank" rel="noopener">GMAIL ↗</a>
-  <a href="https://www.wikipedia.org/" target="_blank" rel="noopener">WIKIPEDIA ↗</a>
- </div>
-</section>
-
-<section id="web">
- <h2>DECK BROWSER</h2>
- <p class="hint">MULTI-TAB WEB ACCESS // TABS SAVE ON THIS DEVICE</p>
- <div id="browser-tabs" class="browser-tabs" role="tablist" aria-label="Browser tabs"></div>
- <div class="browser-controls">
-  <button id="browser-new" type="button">＋ TAB</button>
-  <form id="webform" class="row browser-address">
-   <input id="url" type="search" enterkeyhint="go" autocapitalize="off" spellcheck="false" placeholder="Search or enter a website address" aria-label="Search or website address">
-   <button type="submit">GO ↗</button>
-  </form>
- </div>
- <div class="browser-frame-wrap">
-  <iframe id="browser-frame" title="DECK OS browser" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; clipboard-read; clipboard-write"></iframe>
-  <div id="browser-empty" class="browser-empty">
-   <strong class="browser-fallback-title">DECK BROWSER READY</strong>
-   <span class="browser-fallback-copy">Open a website or search the web.</span>
-   <span class="browser-fallback-note">Some websites do not allow embedded viewing. DECK OS will show an external-opening option instead of leaving a blank page.</span>
-  </div>
- </div>
- <div class="browser-bottom">
-  <span id="browser-status" class="hint">LOCAL TAB SESSION // SAVED ON THIS DEVICE</span>
-  <button id="browser-external" type="button">OPEN EXTERNALLY ↗</button>
- </div>
-</section>
-
-<section id="todo">
- <h2>TASK LIST</h2>
- <form id="todoform" class="row">
-  <input id="todo-input" maxlength="180" placeholder="Add a task..." aria-label="New task">
-  <button type="submit">ADD +</button>
- </form>
- <p id="todo-count" class="hint">0 ITEMS</p>
- <div id="todo-list"></div>
- <p class="hint">Items are saved on this device.</p>
- <button id="clear-done" type="button">CLEAR COMPLETED</button>
-</section>
-
-<section id="calc">
- <h2>CALCULATOR</h2>
- <div id="calc-display" class="calc-display">0</div>
- <div class="calc-grid">
-  <button data-calc="clear">AC</button><button data-calc="back">⌫</button><button data-calc="%">%</button><button data-calc="/">÷</button>
-  <button data-calc="7">7</button><button data-calc="8">8</button><button data-calc="9">9</button><button data-calc="*">×</button>
-  <button data-calc="4">4</button><button data-calc="5">5</button><button data-calc="6">6</button><button data-calc="-">−</button>
-  <button data-calc="1">1</button><button data-calc="2">2</button><button data-calc="3">3</button><button data-calc="+">+</button>
-  <button data-calc="0" class="wide">0</button><button data-calc=".">.</button><button data-calc="=">=</button>
- </div>
- <p class="hint">You can also type <b>calc 25*4</b> in TERMINAL.</p>
-</section>
-
-<section id="assign">
- <h2>ASSIGNMENT TRACKER</h2>
- <p class="hint">LOCAL TASK DATABASE // SORTED BY DEADLINE</p>
- <form id="assignment-form" class="panel">
-  <h3>NEW ASSIGNMENT</h3>
-  <div class="field-grid">
-   <input id="as-title" class="full" maxlength="120" placeholder="Assignment name" required>
-   <input id="as-class" placeholder="Class / subject">
-   <input id="as-due" type="date" aria-label="Due date">
-   <select id="as-priority">
-    <option value="NORMAL">NORMAL PRIORITY</option>
-    <option value="HIGH">HIGH PRIORITY</option>
-    <option value="LOW">LOW PRIORITY</option>
-   </select>
-   <button class="full" type="submit">LOG ASSIGNMENT +</button>
-  </div>
- </form>
- <div class="statline"><span id="as-count">0 OPEN</span><span>DEADLINE ORDER</span></div>
- <div id="assignment-list"></div>
-</section>
-
-<section id="schedule">
- <h2>CLASS SCHEDULE</h2>
- <p class="hint">WEEKLY TIMETABLE // STORED ON THIS DEVICE</p>
- <form id="schedule-form" class="panel">
-  <h3>ADD CLASS BLOCK</h3>
-  <div class="field-grid">
-   <input id="sc-name" placeholder="Class name" required>
-   <input id="sc-room" placeholder="Room / location">
-   <select id="sc-day">
-    <option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
-   </select>
-   <input id="sc-time" type="time" aria-label="Class time">
-   <button class="full" type="submit">ADD TO SCHEDULE +</button>
-  </div>
- </form>
- <div id="schedule-list"></div>
-</section>
-
-<section id="notebooks">
- <h2>CLASS NOTEBOOKS</h2>
- <p class="hint">ONE SPACE PER SUBJECT // AUTO-SAVED</p>
- <div id="subject-tabs" class="subject-tabs"></div>
- <input id="subject-new" placeholder="New subject name">
- <button id="subject-add" type="button">CREATE NOTEBOOK +</button>
- <div class="panel" style="margin-top:12px">
-  <div class="statline"><span id="notebook-label">GENERAL</span><span>AUTO-SAVE ENABLED</span></div>
-  <textarea id="notebook-text" placeholder="Start writing class notes..."></textarea>
- </div>
-</section>
-
-<section id="flashcards">
- <h2>FLASHCARD LAB</h2>
- <p class="hint">BUILD A DECK // TEST YOUR MEMORY</p>
- <form id="flash-form" class="panel">
-  <h3>NEW CARD</h3>
-  <div class="field-grid">
-   <input id="fc-deck" placeholder="Deck / subject" value="General">
-   <textarea id="fc-q" placeholder="Question / front" required></textarea>
-   <textarea id="fc-a" placeholder="Answer / back" required></textarea>
-   <button class="full" type="submit">SAVE FLASHCARD +</button>
-  </div>
- </form>
- <div class="statline"><span id="fc-count">0 CARDS</span><span id="fc-deck-label">GENERAL DECK</span></div>
- <div id="flash-question">NO CARDS IN THIS DECK</div>
- <p id="flash-side" class="hint" style="text-align:center">QUESTION SIDE</p>
- <div class="row">
-  <button id="fc-reveal" type="button">REVEAL</button>
-  <button id="fc-next" type="button">NEXT CARD →</button>
-  <button id="fc-shuffle" type="button">SHUFFLE</button>
- </div>
-</section>
-
-<section id="study">
- <h2>STUDY MODE</h2>
- <p class="hint">FOCUS PROTOCOL // MINIMIZE DISTRACTIONS</p>
- <div class="panel">
-  <div class="statline"><span>SESSION TIMER</span><span id="study-state">STANDBY</span></div>
-  <div id="study-clock" class="timer-big">25:00</div>
-  <div class="row">
-   <button data-min="25" type="button">25 MIN</button>
-   <button data-min="45" type="button">45 MIN</button>
-   <button data-min="60" type="button">60 MIN</button>
-  </div>
-  <div class="row" style="margin-top:8px">
-   <button id="study-start" type="button">START</button>
-   <button id="study-pause" type="button">PAUSE</button>
-   <button id="study-reset" type="button">RESET</button>
-  </div>
- </div>
- <div class="panel">
-  <h3>STUDY PROTOCOL</h3>
-  <p class="hint">01 // Pick one assignment<br>02 // Silence distractions<br>03 // Work until timer ends<br>04 // Take a short break<br>05 // Repeat</p>
- </div>
- <p id="study-message" class="hint">READY WHEN YOU ARE.</p>
-</section>
-
-<section id="home" class="on">
- <h2>DECK DESKTOP</h2>
- <p class="hint">LINUX-INSPIRED WORKSPACE // LOCAL SESSION</p>
- <div class="panel">
-  <h3>WELCOME BACK</h3>
-  <div id="linux-clock" style="font-size:clamp(30px,9vw,54px);color:#f0ad60;margin:12px 0">--:--</div>
-  <div id="linux-date" class="hint"></div>
-  <div class="status-line" style="margin-top:12px">● SYSTEM ONLINE &nbsp; ● LOCAL STORAGE &nbsp; ● NETWORK STATUS AVAILABLE</div>
- </div>
- <div class="grid">
-  <button data-open="term">TERMINAL</button>
-  <button data-open="assign">TASK MANAGER</button>
-  <button data-open="schedule">CALENDAR / CLASSES</button>
-  <button data-open="notebooks">NOTES</button>
-  <button data-open="flashcards">FLASHCARDS</button>
-  <button data-open="study">FOCUS MODE</button>
-  <button data-open="grades">GRADEBOOK</button>
-  <button data-open="vault">BACKUP VAULT</button>
-  <button data-open="stats">SYSTEM STATS</button>
-  <button data-open="ambient">AMBIENT DESKTOP</button>
- </div>
- <div class="panel">
-  <h3>RECENT SYSTEM ACTIVITY</h3>
-  <div class="hint">DECK OS session ready. Your data stays in this browser unless you export a backup.</div>
- </div>
-</section>
-
-<section id="grades">
- <h2>GRADEBOOK</h2>
- <p class="hint">SUBJECT RESULTS // LOCAL ONLY</p>
- <div class="panel">
-  <div id="grade-average" style="font-size:36px;color:#f0ad60">—</div>
-  <div class="hint">AVERAGE OF ENTERED SCORES</div>
- </div>
- <form id="grade-form" class="panel">
-  <div class="field-grid">
-   <input id="grade-subject" placeholder="Subject" required>
-   <input id="grade-label" placeholder="Test / assignment">
-   <input id="grade-score" type="number" min="0" max="100" step="0.1" placeholder="Score %" required>
-   <button class="full" type="submit">SAVE GRADE +</button>
-  </div>
- </form>
- <div id="grade-list"></div>
-</section>
-
-<section id="vault">
- <h2>BACKUP VAULT</h2>
- <p class="hint">EXPORT OR RESTORE YOUR DECK OS DATA</p>
- <div class="panel">
-  <h3>EXPORT</h3>
-  <p class="hint">Download a JSON backup of DECK OS data, including notes, tasks, school tools and saved browser tabs.</p>
-  <button id="vault-export">EXPORT BACKUP ↓</button>
- </div>
- <div class="panel">
-  <h3>RESTORE</h3>
-  <input id="vault-file" type="file" accept="application/json,.json">
-  <button id="vault-import" style="margin-top:8px">RESTORE BACKUP ↑</button>
-  <p id="vault-status" class="hint">BACKUPS ARE STORED WHERE YOU SAVE THE FILE.</p>
- </div>
-</section>
-
-<section id="stats">
- <h2>SYSTEM STATS</h2>
- <div class="grid">
-  <div class="panel"><div id="stat-assign" style="font-size:28px;color:#f0ad60">0</div><small>ASSIGNMENTS</small></div>
-  <div class="panel"><div id="stat-classes" style="font-size:28px;color:#f0ad60">0</div><small>CLASS BLOCKS</small></div>
-  <div class="panel"><div id="stat-cards" style="font-size:28px;color:#f0ad60">0</div><small>FLASHCARDS</small></div>
-  <div class="panel"><div id="stat-notebooks" style="font-size:28px;color:#f0ad60">0</div><small>NOTEBOOKS</small></div>
- </div>
- <p class="hint">Counts are calculated from this device's local DECK OS records.</p>
-</section>
-
-<section id="ambient">
- <h2>AMBIENT DESKTOP</h2>
- <div class="panel" style="text-align:center;padding:35px 8px">
-  <div id="ambient-clock" style="font-size:clamp(40px,12vw,72px);color:#f0ad60">--:--</div>
-  <div id="ambient-date" class="hint"></div>
-  <p class="hint">QUIET WORKSPACE // NO NOTIFICATIONS FROM DECK OS</p>
- </div>
- <button id="ambient-full">ENTER FULL SCREEN</button>
-</section>
 </main>
-
-<nav aria-label="DECK OS app dock">
- <button data-w="home">⌂ HOME</button>
- <button data-w="term">$_ TERMINAL</button>
- <button data-w="notes">▤ NOTES</button>
- <button data-w="todo">☑ TASKS</button>
- <button data-w="clk">◷ CLOCK</button>
- <button data-w="apps">▦ SCHOOL</button>
- <button data-w="web">◎ WEB</button>
- <button data-w="calc">± CALC</button>
- <button data-w="assign">▣ ASSIGN</button>
- <button data-w="schedule">▦ SCHEDULE</button>
- <button data-w="notebooks">▤ NOTEBOOKS</button>
- <button data-w="flashcards">◇ CARDS</button>
- <button data-w="study">◉ FOCUS</button>
- <button data-w="grades">▥ GRADES</button>
- <button data-w="vault">⬇ VAULT</button>
- <button data-w="stats">▤ STATS</button>
- <button data-w="ambient">☾ AMBIENT</button>
-</nav>
-
+<nav aria-label="DECK OS app dock"><button data-w="home">⌂ HOME</button><button data-w="term">$_ TERMINAL</button><button data-w="notes">▤ NOTES</button><button data-w="todo">☑ TASKS</button><button data-w="clk">◷ CLOCK</button><button data-w="apps">▦ SCHOOL</button><button data-w="web">◎ WEB</button><button data-w="calc">± CALC</button><button data-w="assign">▣ ASSIGN</button><button data-w="schedule">▦ SCHEDULE</button><button data-w="notebooks">▤ NOTEBOOKS</button><button data-w="flashcards">◇ CARDS</button><button data-w="study">◉ FOCUS</button><button data-w="grades">▥ GRADES</button><button data-w="vault">⬇ VAULT</button><button data-w="stats">▤ STATS</button><button data-w="ambient">☾ AMBIENT</button></nav>
 <script>
 'use strict';
-
 const $=id=>document.getElementById(id);
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-
 let name=get('name')||'DECK OS';
-
-const show=w=>{
- document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===w));
- if(w==='stats')renderStats();
-};
-
+const show=w=>document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===w));
 $('title').textContent=name;
-$('pad').value=get('notes')||'';
-$('pad').addEventListener('input',()=>set('notes',$('pad').value));
+$('pad').value=get('notes')||'';$('pad').addEventListener('input',()=>set('notes',$('pad').value));
+const print=t=>{$('out').textContent+=t+'\n';$('term').scrollTop=$('term').scrollHeight};
 
-const print=t=>{
- $('out').textContent+=t+'\n';
- $('term').scrollTop=$('term').scrollHeight;
-};
-
-// SCHOOL MODULES
-const readJSON=(key,fallback)=>{
- try{
-  const v=JSON.parse(get(key)||'null');
-  return v??fallback;
- }catch(e){return fallback}
-};
+// SCHOOL MODULES — all data remains in this browser on this device.
+const readJSON=(key,fallback)=>{try{const v=JSON.parse(get(key)||'null');return v??fallback}catch(e){return fallback}};
 const writeJSON=(key,value)=>set(key,JSON.stringify(value));
+let assignments=readJSON('deck_assignments',[]),classes=readJSON('deck_schedule',[]),notebooks=readJSON('deck_notebooks',{'GENERAL':''}),activeSubject='GENERAL';
+let cards=readJSON('deck_flashcards',[]),cardIndex=0,cardRevealed=false;
+const safe=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+function renderAssignments(){const root=$('assignment-list');root.replaceChildren();assignments.sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));$('as-count').textContent=assignments.filter(a=>!a.done).length+' OPEN · '+assignments.length+' TOTAL';assignments.forEach((a,i)=>{const row=safe('div','entry'+(a.done?' done':'')+(!a.done&&a.due&&a.due<new Date().toISOString().slice(0,10)?' overdue':''));const main=safe('div','entry-main');main.append(safe('strong','',a.title),safe('small','',(a.subject||'UNFILED')+' · '+(a.due||'NO DEADLINE')+' · '+a.priority));const toggle=safe('button','',a.done?'UNDO':'DONE');toggle.type='button';toggle.onclick=()=>{a.done=!a.done;writeJSON('deck_assignments',assignments);renderAssignments()};const del=safe('button','','×');del.type='button';del.onclick=()=>{assignments.splice(i,1);writeJSON('deck_assignments',assignments);renderAssignments()};row.append(main,toggle,del);root.append(row)})}
+$('assignment-form').addEventListener('submit',e=>{e.preventDefault();assignments.push({title:$('as-title').value.trim(),subject:$('as-class').value.trim(),due:$('as-due').value,priority:$('as-priority').value,done:false});writeJSON('deck_assignments',assignments);e.target.reset();renderAssignments()});renderAssignments();
+function renderSchedule(){const root=$('schedule-list');root.replaceChildren();const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];days.forEach(day=>{const items=classes.filter(c=>c.day===day).sort((a,b)=>(a.time||'').localeCompare(b.time||''));if(!items.length)return;root.append(safe('h3','',day.toUpperCase()));items.forEach(c=>{const row=safe('div','entry');const main=safe('div','entry-main');main.append(safe('strong','',c.name),safe('small','',(c.time||'TIME TBD')+' · '+(c.room||'LOCATION TBD')));const del=safe('button','','×');del.type='button';del.onclick=()=>{classes=classes.filter(x=>x.id!==c.id);writeJSON('deck_schedule',classes);renderSchedule()};row.append(main,del);root.append(row)})})}
+$('schedule-form').addEventListener('submit',e=>{e.preventDefault();classes.push({id:Date.now(),name:$('sc-name').value.trim(),room:$('sc-room').value.trim(),day:$('sc-day').value,time:$('sc-time').value});writeJSON('deck_schedule',classes);e.target.reset();renderSchedule()});renderSchedule();
+function renderSubjects(){const root=$('subject-tabs');root.replaceChildren();Object.keys(notebooks).forEach(subject=>{const b=safe('button',''+(subject===activeSubject?' active':''),subject);b.type='button';b.onclick=()=>{notebooks[activeSubject]=$('notebook-text').value;writeJSON('deck_notebooks',notebooks);activeSubject=subject;renderSubjects()};root.append(b)});$('notebook-label').textContent=activeSubject;$('notebook-text').value=notebooks[activeSubject]||''}
+$('notebook-text').addEventListener('input',()=>{notebooks[activeSubject]=$('notebook-text').value;writeJSON('deck_notebooks',notebooks)});$('subject-add').addEventListener('click',()=>{const v=$('subject-new').value.trim().toUpperCase();if(!v)return;if(!(v in notebooks))notebooks[v]='';activeSubject=v;$('subject-new').value='';writeJSON('deck_notebooks',notebooks);renderSubjects()});renderSubjects();
+function currentDeck(){return ($('fc-deck').value.trim()||'General').toLowerCase()}
+function deckCards(){return cards.filter(c=>c.deck.toLowerCase()===currentDeck())}
+function renderCard(){const deck=deckCards();$('fc-count').textContent=deck.length+' CARDS IN DECK';$('fc-deck-label').textContent=currentDeck().toUpperCase()+' DECK';if(!deck.length){$('flash-question').textContent='NO CARDS IN THIS DECK';$('flash-side').textContent='ADD A CARD TO BEGIN';return}if(cardIndex>=deck.length)cardIndex=0;$('flash-question').textContent=cardRevealed?deck[cardIndex].a:deck[cardIndex].q;$('flash-side').textContent=(cardRevealed?'ANSWER':'QUESTION')+' · '+(cardIndex+1)+' / '+deck.length}
+$('flash-form').addEventListener('submit',e=>{e.preventDefault();cards.push({deck:$('fc-deck').value.trim()||'General',q:$('fc-q').value.trim(),a:$('fc-a').value.trim()});writeJSON('deck_flashcards',cards);$('fc-q').value='';$('fc-a').value='';cardIndex=deckCards().length-1;cardRevealed=false;renderCard()});$('fc-deck').addEventListener('change',()=>{cardIndex=0;cardRevealed=false;renderCard()});$('fc-reveal').onclick=()=>{if(!deckCards().length)return;cardRevealed=!cardRevealed;renderCard()};$('fc-next').onclick=()=>{if(!deckCards().length)return;cardIndex=(cardIndex+1)%deckCards().length;cardRevealed=false;renderCard()};$('fc-shuffle').onclick=()=>{cardIndex=Math.floor(Math.random()*Math.max(1,deckCards().length));cardRevealed=false;renderCard()};renderCard();
+let studyDuration=25*60,studyRemaining=studyDuration,studyInterval=null,studyRunning=false;function showStudyTime(){ $('study-clock').textContent=String(Math.floor(studyRemaining/60)).padStart(2,'0')+':'+String(studyRemaining%60).padStart(2,'0') }
+function stopStudy(){if(studyInterval){clearInterval(studyInterval);studyInterval=null}studyRunning=false;$('study-state').textContent='PAUSED'}
+document.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>{stopStudy();studyDuration=Number(b.dataset.min)*60;studyRemaining=studyDuration;showStudyTime();$('study-state').textContent='STANDBY'});
+$('study-start').onclick=()=>{if(studyRunning)return;studyRunning=true;$('study-state').textContent='FOCUS ACTIVE';studyInterval=setInterval(()=>{studyRemaining--;showStudyTime();if(studyRemaining<=0){stopStudy();$('study-state').textContent='COMPLETE';$('study-message').textContent='SESSION COMPLETE // TAKE A BREAK.';if(navigator.vibrate)navigator.vibrate([180,80,180])}},1000)};
+$('study-pause').onclick=()=>stopStudy();$('study-reset').onclick=()=>{stopStudy();studyRemaining=studyDuration;showStudyTime();$('study-state').textContent='STANDBY';$('study-message').textContent='READY WHEN YOU ARE.'};showStudyTime();
 
-let assignments=readJSON('deck_assignments',[]);
-let classes=readJSON('deck_schedule',[]);
-let notebooks=readJSON('deck_notebooks',{'GENERAL':''});
-let activeSubject='GENERAL';
-let cards=readJSON('deck_flashcards',[]);
-let cardIndex=0;
-let cardRevealed=false;
-
-const safe=(tag,cls,txt)=>{
- const n=document.createElement(tag);
- if(cls)n.className=cls;
- if(txt!==undefined)n.textContent=txt;
- return n;
-};
-
-function renderAssignments(){
- const root=$('assignment-list');
- root.replaceChildren();
- assignments.sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
- $('as-count').textContent=assignments.filter(a=>!a.done).length+' OPEN · '+assignments.length+' TOTAL';
-
- assignments.forEach((a,i)=>{
-  const row=safe('div','entry'+(a.done?' done':'')+(!a.done&&a.due&&a.due<new Date().toISOString().slice(0,10)?' overdue':''));
-  const main=safe('div','entry-main');
-  main.append(
-   safe('strong','',a.title),
-   safe('small','',(a.subject||'UNFILED')+' · '+(a.due||'NO DEADLINE')+' · '+a.priority)
-  );
-
-  const toggle=safe('button','',a.done?'UNDO':'DONE');
-  toggle.type='button';
-  toggle.onclick=()=>{
-   a.done=!a.done;
-   writeJSON('deck_assignments',assignments);
-   renderAssignments();
-  };
-
-  const del=safe('button','','×');
-  del.type='button';
-  del.onclick=()=>{
-   assignments.splice(i,1);
-   writeJSON('deck_assignments',assignments);
-   renderAssignments();
-  };
-
-  row.append(main,toggle,del);
-  root.append(row);
- });
-}
-
-$('assignment-form').addEventListener('submit',e=>{
- e.preventDefault();
- assignments.push({
-  title:$('as-title').value.trim(),
-  subject:$('as-class').value.trim(),
-  due:$('as-due').value,
-  priority:$('as-priority').value,
-  done:false
- });
- writeJSON('deck_assignments',assignments);
- e.target.reset();
- renderAssignments();
-});
-renderAssignments();
-
-function renderSchedule(){
- const root=$('schedule-list');
- root.replaceChildren();
- const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-
- days.forEach(day=>{
-  const items=classes.filter(c=>c.day===day).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
-  if(!items.length)return;
-
-  root.append(safe('h3','',day.toUpperCase()));
-
-  items.forEach(c=>{
-   const row=safe('div','entry');
-   const main=safe('div','entry-main');
-   main.append(
-    safe('strong','',c.name),
-    safe('small','',(c.time||'TIME TBD')+' · '+(c.room||'LOCATION TBD'))
-   );
-
-   const del=safe('button','','×');
-   del.type='button';
-   del.onclick=()=>{
-    classes=classes.filter(x=>x.id!==c.id);
-    writeJSON('deck_schedule',classes);
-    renderSchedule();
-   };
-
-   row.append(main,del);
-   root.append(row);
-  });
- });
-}
-
-$('schedule-form').addEventListener('submit',e=>{
- e.preventDefault();
- classes.push({
-  id:Date.now(),
-  name:$('sc-name').value.trim(),
-  room:$('sc-room').value.trim(),
-  day:$('sc-day').value,
-  time:$('sc-time').value
- });
- writeJSON('deck_schedule',classes);
- e.target.reset();
- renderSchedule();
-});
-renderSchedule();
-
-function renderSubjects(){
- const root=$('subject-tabs');
- root.replaceChildren();
-
- Object.keys(notebooks).forEach(subject=>{
-  const b=safe('button',''+(subject===activeSubject?' active':''),subject);
-  b.type='button';
-  b.onclick=()=>{
-   notebooks[activeSubject]=$('notebook-text').value;
-   writeJSON('deck_notebooks',notebooks);
-   activeSubject=subject;
-   renderSubjects();
-  };
-  root.append(b);
- });
-
- $('notebook-label').textContent=activeSubject;
- $('notebook-text').value=notebooks[activeSubject]||'';
-}
-
-$('notebook-text').addEventListener('input',()=>{
- notebooks[activeSubject]=$('notebook-text').value;
- writeJSON('deck_notebooks',notebooks);
-});
-
-$('subject-add').addEventListener('click',()=>{
- const v=$('subject-new').value.trim().toUpperCase();
- if(!v)return;
- if(!(v in notebooks))notebooks[v]='';
- activeSubject=v;
- $('subject-new').value='';
- writeJSON('deck_notebooks',notebooks);
- renderSubjects();
-});
-renderSubjects();
-
-function currentDeck(){
- return ($('fc-deck').value.trim()||'General').toLowerCase();
-}
-
-function deckCards(){
- return cards.filter(c=>c.deck.toLowerCase()===currentDeck());
-}
-
-function renderCard(){
- const deck=deckCards();
- $('fc-count').textContent=deck.length+' CARDS IN DECK';
- $('fc-deck-label').textContent=currentDeck().toUpperCase()+' DECK';
-
- if(!deck.length){
-  $('flash-question').textContent='NO CARDS IN THIS DECK';
-  $('flash-side').textContent='ADD A CARD TO BEGIN';
-  return;
- }
-
- if(cardIndex>=deck.length)cardIndex=0;
- $('flash-question').textContent=cardRevealed?deck[cardIndex].a:deck[cardIndex].q;
- $('flash-side').textContent=(cardRevealed?'ANSWER':'QUESTION')+' · '+(cardIndex+1)+' / '+deck.length;
-}
-
-$('flash-form').addEventListener('submit',e=>{
- e.preventDefault();
- cards.push({
-  deck:$('fc-deck').value.trim()||'General',
-  q:$('fc-q').value.trim(),
-  a:$('fc-a').value.trim()
- });
- writeJSON('deck_flashcards',cards);
- $('fc-q').value='';
- $('fc-a').value='';
- cardIndex=deckCards().length-1;
- cardRevealed=false;
- renderCard();
-});
-
-$('fc-deck').addEventListener('change',()=>{
- cardIndex=0;
- cardRevealed=false;
- renderCard();
-});
-
-$('fc-reveal').onclick=()=>{
- if(!deckCards().length)return;
- cardRevealed=!cardRevealed;
- renderCard();
-};
-
-$('fc-next').onclick=()=>{
- if(!deckCards().length)return;
- cardIndex=(cardIndex+1)%deckCards().length;
- cardRevealed=false;
- renderCard();
-};
-
-$('fc-shuffle').onclick=()=>{
- cardIndex=Math.floor(Math.random()*Math.max(1,deckCards().length));
- cardRevealed=false;
- renderCard();
-};
-renderCard();
-
-// STUDY TIMER
-let studyDuration=25*60;
-let studyRemaining=studyDuration;
-let studyInterval=null;
-let studyRunning=false;
-
-function showStudyTime(){
- $('study-clock').textContent=
-  String(Math.floor(studyRemaining/60)).padStart(2,'0')+':'+
-  String(studyRemaining%60).padStart(2,'0');
-}
-
-function stopStudy(){
- if(studyInterval){
-  clearInterval(studyInterval);
-  studyInterval=null;
- }
- studyRunning=false;
- $('study-state').textContent='PAUSED';
-}
-
-document.querySelectorAll('[data-min]').forEach(b=>{
- b.onclick=()=>{
-  stopStudy();
-  studyDuration=Number(b.dataset.min)*60;
-  studyRemaining=studyDuration;
-  showStudyTime();
-  $('study-state').textContent='STANDBY';
- };
-});
-
-$('study-start').onclick=()=>{
- if(studyRunning)return;
- studyRunning=true;
- $('study-state').textContent='FOCUS ACTIVE';
-
- studyInterval=setInterval(()=>{
-  studyRemaining--;
-  showStudyTime();
-
-  if(studyRemaining<=0){
-   stopStudy();
-   $('study-state').textContent='COMPLETE';
-   $('study-message').textContent='SESSION COMPLETE // TAKE A BREAK.';
-   if(navigator.vibrate)navigator.vibrate([180,80,180]);
-  }
- },1000);
-};
-
-$('study-pause').onclick=()=>stopStudy();
-
-$('study-reset').onclick=()=>{
- stopStudy();
- studyRemaining=studyDuration;
- showStudyTime();
- $('study-state').textContent='STANDBY';
- $('study-message').textContent='READY WHEN YOU ARE.';
-};
-
-showStudyTime();
-
-// TASK LIST
-let todo=[];
-try{
- const saved=JSON.parse(get('todo')||'[]');
- if(Array.isArray(saved)){
-  todo=saved.filter(x=>x&&typeof x.text==='string').map(x=>({text:x.text,done:!!x.done}));
- }
-}catch(e){}
-
+let todo=[];try{const saved=JSON.parse(get('todo')||'[]');if(Array.isArray(saved))todo=saved.filter(x=>x&&typeof x.text==='string').map(x=>({text:x.text,done:!!x.done}));}catch(e){}
 const saveTodo=()=>set('todo',JSON.stringify(todo));
-
-function renderTodo(){
- const root=$('todo-list');
- root.replaceChildren();
-
- $('todo-count').textContent=
-  `${todo.length} ITEMS · ${todo.filter(x=>!x.done).length} REMAINING`;
-
- todo.forEach((item,i)=>{
-  const row=document.createElement('div');
-  row.className='todo-item'+(item.done?' done':'');
-
-  const check=document.createElement('input');
-  check.type='checkbox';
-  check.checked=item.done;
-  check.setAttribute('aria-label','Mark '+item.text+' completed');
-  check.addEventListener('change',()=>{
-   todo[i].done=check.checked;
-   saveTodo();
-   renderTodo();
-  });
-
-  const label=document.createElement('span');
-  label.textContent=item.text;
-
-  const del=document.createElement('button');
-  del.className='delete';
-  del.type='button';
-  del.textContent='×';
-  del.setAttribute('aria-label','Delete '+item.text);
-  del.addEventListener('click',()=>{
-   todo.splice(i,1);
-   saveTodo();
-   renderTodo();
-  });
-
-  row.append(check,label,del);
-  root.append(row);
- });
-}
-
-$('todoform').addEventListener('submit',e=>{
- e.preventDefault();
- const value=$('todo-input').value.trim();
- if(!value)return;
- todo.push({text:value,done:false});
- saveTodo();
- renderTodo();
- $('todo-input').value='';
- $('todo-input').focus();
-});
-
-$('clear-done').addEventListener('click',()=>{
- todo=todo.filter(x=>!x.done);
- saveTodo();
- renderTodo();
-});
-renderTodo();
-
-// CALCULATOR
-function calculate(expression){
- if(!expression.trim()||!/^[\d+\-*/().%\s]+$/.test(expression)){
-  throw Error('Invalid expression');
- }
- const result=Function('"use strict";return ('+expression+')')();
- if(typeof result!=='number'||!Number.isFinite(result)){
-  throw Error('Invalid result');
- }
- return Number(result.toFixed(10)).toString();
-}
-
-let calcExpression='';
-let calcFresh=false;
-
-function updateCalc(){
- $('calc-display').textContent=calcExpression||'0';
-}
-
-function calcPress(key){
- if(key==='clear'){
-  calcExpression='';
-  calcFresh=false;
-  updateCalc();
-  return;
- }
-
- if(key==='back'){
-  calcExpression=calcExpression.slice(0,-1);
-  updateCalc();
-  return;
- }
-
- if(key==='='){
-  try{
-   calcExpression=calculate(calcExpression);
-   calcFresh=true;
-  }catch(e){
-   calcExpression='ERROR';
-   calcFresh=true;
-  }
-  updateCalc();
-  return;
- }
-
- if(calcExpression==='ERROR'||calcFresh&&/[\d.]/.test(key)){
-  calcExpression='';
-  calcFresh=false;
- }else if(calcFresh&&/[+*/%-]/.test(key)){
-  calcFresh=false;
- }
-
- calcExpression+=key;
- updateCalc();
-}
-
-document.querySelectorAll('[data-calc]').forEach(b=>{
- b.addEventListener('click',()=>calcPress(b.dataset.calc));
-});
-
-// THEMES
-const themes={
- green:['#4dff88','#1c6b38'],
- amber:['#ffb000','#7a5500'],
- blue:['#5cc8ff','#1d5677'],
- red:['#ff5c5c','#7a2222']
-};
-
-function theme(n){
- const[f,m]=themes[n];
- document.documentElement.style.setProperty('--fg',f);
- document.documentElement.style.setProperty('--dim',m);
- set('theme',n);
-}
-
-if(themes[get('theme')])theme(get('theme'));
-
+function renderTodo(){const root=$('todo-list');root.replaceChildren();$('todo-count').textContent=`${todo.length} ITEMS · ${todo.filter(x=>!x.done).length} REMAINING`;todo.forEach((item,i)=>{const row=document.createElement('div');row.className='todo-item'+(item.done?' done':'');const check=document.createElement('input');check.type='checkbox';check.checked=item.done;check.setAttribute('aria-label','Mark '+item.text+' completed');check.addEventListener('change',()=>{todo[i].done=check.checked;saveTodo();renderTodo()});const label=document.createElement('span');label.textContent=item.text;const del=document.createElement('button');del.className='delete';del.type='button';del.textContent='×';del.setAttribute('aria-label','Delete '+item.text);del.addEventListener('click',()=>{todo.splice(i,1);saveTodo();renderTodo()});row.append(check,label,del);root.append(row)});}
+$('todoform').addEventListener('submit',e=>{e.preventDefault();const value=$('todo-input').value.trim();if(!value)return;todo.push({text:value,done:false});saveTodo();renderTodo();$('todo-input').value='';$('todo-input').focus()});
+$('clear-done').addEventListener('click',()=>{todo=todo.filter(x=>!x.done);saveTodo();renderTodo()});renderTodo();
+function calculate(expression){if(!expression.trim()||!/^[\d+\-*/().%\s]+$/.test(expression))throw Error('Invalid expression');const result=Function('"use strict";return ('+expression+')')();if(typeof result!=='number'||!Number.isFinite(result))throw Error('Invalid result');return Number(result.toFixed(10)).toString()}
+let calcExpression='';let calcFresh=false;
+function updateCalc(){ $('calc-display').textContent=calcExpression||'0'; }
+function calcPress(key){if(key==='clear'){calcExpression='';calcFresh=false;updateCalc();return}if(key==='back'){calcExpression=calcExpression.slice(0,-1);updateCalc();return}if(key==='='){try{calcExpression=calculate(calcExpression);calcFresh=true}catch(e){calcExpression='ERROR';calcFresh=true}updateCalc();return}if(calcExpression==='ERROR'||calcFresh&&/[\d.]/.test(key)){calcExpression='';calcFresh=false}else if(calcFresh&&/[+*/%-]/.test(key)){calcFresh=false}calcExpression+=key;updateCalc()}
+document.querySelectorAll('[data-calc]').forEach(b=>b.addEventListener('click',()=>calcPress(b.dataset.calc)));
+const themes={green:['#4dff88','#1c6b38'],amber:['#ffb000','#7a5500'],blue:['#5cc8ff','#1d5677'],red:['#ff5c5c','#7a2222']};
+function theme(n){const[f,m]=themes[n];document.documentElement.style.setProperty('--fg',f);document.documentElement.style.setProperty('--dim',m);set('theme',n)}if(themes[get('theme')])theme(get('theme'));
 let end=0;
-
-// TERMINAL
-$('cmd').addEventListener('keydown',e=>{
- if(e.key!=='Enter')return;
-
- const value=e.target.value.trim();
- e.target.value='';
- if(!value)return;
-
- print('> '+value);
-
- const [command,...rest]=value.split(/\s+/);
- const arg=rest.join(' ');
- const k=command.toLowerCase();
-
- if(k==='help'){
-  print('notes | clock | school | web | list | add <task> | done <number>\ncalc = open calculator; calc <math> = calculate\nfocus <minutes> | stop | date | clear\nassignments | schedule | notebooks | cards | study\ntheme green|amber|blue|red | matrix | name <text>');
- }
- else if(k==='name'&&arg){
-  name=arg;
-  set('name',arg);
-  $('title').textContent=arg;
-  print('name updated');
- }
- else if(k==='assignments'||k==='tasks')show('assign');
- else if(k==='schedule')show('schedule');
- else if(k==='notebooks')show('notebooks');
- else if(k==='cards'||k==='flashcards')show('flashcards');
- else if(k==='study')show('study');
- else if(k==='notes')show('notes');
- else if(k==='clock')show('clk');
- else if(k==='school')show('apps');
- else if(k==='web')show('web');
- else if(k==='list'||k==='todo'){
-  renderTodo();
-  show('todo');
- }
- else if(k==='add'&&arg){
-  todo.push({text:arg,done:false});
-  saveTodo();
-  renderTodo();
-  print('added: '+arg);
- }
- else if(k==='done'&&/^\d+$/.test(arg)&&todo[Number(arg)-1]){
-  todo[Number(arg)-1].done=true;
-  saveTodo();
-  renderTodo();
-  print('completed item '+arg);
- }
- else if(k==='calc'){
-  if(!arg)show('calc');
-  else{
-   try{print('= '+calculate(arg))}
-   catch(err){print('invalid calculation')}
-  }
- }
- else if(k==='date')print(new Date().toString());
- else if(k==='focus'&&Number(arg)>0){
-  end=Date.now()+Number(arg)*60000;
-  print('focus timer started');
- }
- else if(k==='stop'){
-  end=0;
-  print('focus timer stopped');
- }
- else if(k==='theme'&&themes[arg]){
-  theme(arg);
-  print('theme set to '+arg);
- }
- else if(k==='clear')$('out').textContent='';
- else if(k==='matrix')matrix();
- else print('unknown command — type help');
+$('cmd').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const value=e.target.value.trim();e.target.value='';if(!value)return;print('> '+value);const [command,...rest]=value.split(/\s+/);const arg=rest.join(' ');const k=command.toLowerCase();
+if(k==='help')print('notes | clock | school | web | list | add <task> | done <number>\ncalc = open calculator; calc <math> = calculate\nfocus <minutes> | stop | date | clear\nassignments | schedule | notebooks | cards | study\ntheme green|amber|blue|red | matrix | name <text>');
+else if(k==='name'&&arg){name=arg;set('name',arg);$('title').textContent=arg;print('name updated')}
+else if(k==='assignments'||k==='tasks')show('assign');else if(k==='schedule')show('schedule');else if(k==='notebooks')show('notebooks');else if(k==='cards'||k==='flashcards')show('flashcards');else if(k==='study')show('study');
+else if(k==='notes')show('notes');else if(k==='clock')show('clk');else if(k==='school')show('apps');else if(k==='web')show('web');else if(k==='list'||k==='todo'){renderTodo();show('todo')}
+else if(k==='add'&&arg){todo.push({text:arg,done:false});saveTodo();renderTodo();print('added: '+arg)}
+else if(k==='done'&&/^\d+$/.test(arg)&&todo[Number(arg)-1]){todo[Number(arg)-1].done=true;saveTodo();renderTodo();print('completed item '+arg)}
+else if(k==='calc'){if(!arg){show('calc')}else{try{print('= '+calculate(arg))}catch(err){print('invalid calculation')}}}
+else if(k==='date')print(new Date().toString());else if(k==='focus'&&Number(arg)>0){end=Date.now()+Number(arg)*60000;print('focus timer started')}else if(k==='stop'){end=0;print('focus timer stopped')}
+else if(k==='theme'&&themes[arg]){theme(arg);print('theme set to '+arg)}else if(k==='clear')$('out').textContent='';else if(k==='matrix')matrix();else print('unknown command — type help');
 });
 
-// MULTI-TAB BROWSER
+// Multi-tab browser: URL/title/active tab persist in localStorage.
 const BROWSER_KEY='deck_browser_tabs';
-let browserTabs=[];
-let activeBrowserTab=0;
-
-function normalizeAddress(value){
- const raw=String(value||'').trim();
- if(!raw)return '';
-
- if(/^https?:\/\//i.test(raw))return raw;
-
- if(/^[\w-]+\.[a-z]{2,}([/:?#].*)?$/i.test(raw)){
-  return 'https://'+raw;
- }
-
- return 'https://duckduckgo.com/?q='+encodeURIComponent(raw);
-}
-
-function isKnownBlockedSite(url){
- try{
-  const host=new URL(url).hostname.toLowerCase().replace(/^www\./,'');
-  return [
-   'youtube.com','youtu.be','google.com','google.ca',
-   'accounts.google.com','instagram.com','facebook.com',
-   'tiktok.com','x.com','twitter.com','reddit.com',
-   'netflix.com','spotify.com','discord.com','duckduckgo.com'
-  ].some(domain=>host===domain||host.endsWith('.'+domain));
- }catch(e){
-  return false;
- }
-}
-
-function browserFallback(tab,kind){
- const root=$('browser-empty');
- const wrap=document.querySelector('.browser-frame-wrap');
- const title=root.querySelector('.browser-fallback-title');
- const copy=root.querySelector('.browser-fallback-copy');
- const note=root.querySelector('.browser-fallback-note');
- const actions=root.querySelector('.browser-fallback-actions');
-
- if(actions)actions.remove();
-
- if(kind==='ready'){
-  title.textContent='DECK BROWSER READY';
-  copy.textContent='Open a website or search the web.';
-  note.textContent='Some websites do not allow embedded viewing. DECK OS will show an external-opening option instead of leaving a blank page.';
- }else{
-  const host=(()=>{
-   try{return new URL(tab.url).hostname.replace(/^www\./,'')}
-   catch(e){return 'this website'}
-  })();
-
-  title.textContent=isKnownBlockedSite(tab.url)?'EXTERNAL ACCESS REQUIRED':'SITE MAY NOT EMBED';
-
-  copy.textContent=isKnownBlockedSite(tab.url)
-   ?host+' restricts being displayed inside another website. Your link is fine; open it in Safari to use it.'
-   :'If this page stays blank, the website may block embedded browsing. Open it in Safari instead.';
-
-  note.textContent='Your tabs and addresses remain saved in DECK OS. The website itself opens in your browser.';
-
-  const row=document.createElement('div');
-  row.className='browser-fallback-actions';
-
-  const open=document.createElement('a');
-  open.href=tab.url;
-  open.target='_blank';
-  open.rel='noopener noreferrer';
-  open.textContent='OPEN '+host.toUpperCase()+' ↗';
-
-  const retry=document.createElement('button');
-  retry.type='button';
-  retry.textContent='TRY INSIDE DECK';
-
-  retry.addEventListener('click',()=>{
-   wrap.classList.remove('is-fallback');
-   root.classList.add('hidden');
-
-   const frame=$('browser-frame');
-   frame.dataset.currentUrl='';
-   frame.src=tab.url;
-
-   $('browser-status').textContent='TRYING EMBEDDED VIEW · '+tab.url;
-  });
-
-  row.append(open,retry);
-  root.append(row);
- }
-}
-
-function saveBrowser(){
- try{
-  localStorage.setItem(BROWSER_KEY,JSON.stringify({
-   tabs:browserTabs,
-   active:activeBrowserTab
-  }));
- }catch(e){
-  $('browser-status').textContent='TAB SAVE FAILED — DEVICE STORAGE MAY BE FULL.';
- }
-}
-
-function renderBrowserTabs(){
- const root=$('browser-tabs');
- root.replaceChildren();
-
- browserTabs.forEach((tab,index)=>{
-  const b=document.createElement('button');
-  b.type='button';
-  b.className='browser-tab'+(index===activeBrowserTab?' active':'');
-  b.setAttribute('role','tab');
-  b.setAttribute('aria-selected',index===activeBrowserTab?'true':'false');
-
-  const label=document.createElement('span');
-  label.className='tab-name';
-  label.textContent=tab.title||tab.url||'NEW TAB';
-
-  const close=document.createElement('span');
-  close.className='tab-close';
-  close.textContent='×';
-  close.setAttribute('aria-label','Close tab');
-
-  close.addEventListener('click',e=>{
-   e.stopPropagation();
-   closeBrowserTab(index);
-  });
-
-  b.append(label,close);
-  b.addEventListener('click',()=>selectBrowserTab(index));
-  root.append(b);
- });
-}
-
-function showBrowserTab(){
- const tab=browserTabs[activeBrowserTab];
- if(!tab)return;
-
- $('url').value=tab.url||'';
-
- const frame=$('browser-frame');
- const empty=$('browser-empty');
- const wrap=document.querySelector('.browser-frame-wrap');
-
- if(tab.url){
-  if(isKnownBlockedSite(tab.url)){
-   frame.removeAttribute('src');
-   frame.dataset.currentUrl='';
-   wrap.classList.add('is-fallback');
-   empty.classList.remove('hidden');
-   browserFallback(tab,'blocked');
-   $('browser-status').textContent='EXTERNAL SITE · '+tab.url;
-  }else{
-   wrap.classList.remove('is-fallback');
-   empty.classList.add('hidden');
-
-   if(frame.dataset.currentUrl!==tab.url){
-    frame.src=tab.url;
-    frame.dataset.currentUrl=tab.url;
-   }
-
-   $('browser-status').textContent='TAB '+(activeBrowserTab+1)+' / '+browserTabs.length+' · '+tab.url;
-  }
- }else{
-  frame.removeAttribute('src');
-  frame.dataset.currentUrl='';
-  wrap.classList.remove('is-fallback');
-  empty.classList.remove('hidden');
-  browserFallback(tab,'ready');
-  $('browser-status').textContent='NEW TAB · READY';
- }
-
- renderBrowserTabs();
- saveBrowser();
-}
-
-function selectBrowserTab(index){
- if(index<0||index>=browserTabs.length)return;
- activeBrowserTab=index;
- showBrowserTab();
-}
-
-function addBrowserTab(url=''){
- if(browserTabs.length>=20){
-  $('browser-status').textContent='TAB LIMIT REACHED (20). CLOSE A TAB FIRST.';
-  return;
- }
-
- let title='New Tab';
- try{
-  if(url)title=new URL(url).hostname.replace(/^www\./,'');
- }catch(e){}
-
- browserTabs.push({title,url});
- activeBrowserTab=browserTabs.length-1;
- showBrowserTab();
-}
-
-function closeBrowserTab(index){
- if(browserTabs.length===1){
-  browserTabs=[{title:'New Tab',url:''}];
-  activeBrowserTab=0;
- }else{
-  browserTabs.splice(index,1);
-
-  if(index<activeBrowserTab)activeBrowserTab--;
-  else if(index===activeBrowserTab){
-   activeBrowserTab=Math.min(index,browserTabs.length-1);
-  }
- }
-
- showBrowserTab();
-}
-
-function goBrowser(value){
- const target=normalizeAddress(value);
- if(!target)return;
-
- const tab=browserTabs[activeBrowserTab];
- tab.url=target;
-
- try{
-  tab.title=new URL(target).hostname.replace(/^www\./,'')||'Web';
- }catch(e){
-  tab.title='Web';
- }
-
- $('browser-frame').dataset.currentUrl='';
- showBrowserTab();
-}
-
-try{
- const saved=JSON.parse(localStorage.getItem(BROWSER_KEY)||'null');
-
- if(saved&&Array.isArray(saved.tabs)&&saved.tabs.length){
-  browserTabs=saved.tabs
-   .filter(t=>t&&typeof t.url==='string')
-   .slice(0,20);
-
-  activeBrowserTab=Math.min(
-   Math.max(0,Number(saved.active)||0),
-   browserTabs.length-1
-  );
- }
-}catch(e){}
-
-if(!browserTabs.length){
- browserTabs=[{title:'New Tab',url:''}];
-}
-
-showBrowserTab();
-
-$('webform').addEventListener('submit',e=>{
- e.preventDefault();
- goBrowser($('url').value);
-});
-
+let browserTabs=[];let activeBrowserTab=0;
+function normalizeAddress(value){const raw=String(value||'').trim();if(!raw)return '';if(/^https?:\/\//i.test(raw))return raw;if(/^[\w-]+\.[a-z]{2,}([/:?#].*)?$/i.test(raw))return 'https://'+raw;return 'https://duckduckgo.com/?q='+encodeURIComponent(raw)}
+function saveBrowser(){try{localStorage.setItem(BROWSER_KEY,JSON.stringify({tabs:browserTabs,active:activeBrowserTab}))}catch(e){$('browser-status').textContent='TAB SAVE FAILED — DEVICE STORAGE MAY BE FULL.'}}
+function renderBrowserTabs(){const root=$('browser-tabs');root.replaceChildren();browserTabs.forEach((tab,index)=>{const b=document.createElement('button');b.type='button';b.className='browser-tab'+(index===activeBrowserTab?' active':'');b.setAttribute('role','tab');b.setAttribute('aria-selected',index===activeBrowserTab?'true':'false');const label=document.createElement('span');label.className='tab-name';label.textContent=tab.title||tab.url||'NEW TAB';const close=document.createElement('span');close.className='tab-close';close.textContent='×';close.setAttribute('aria-label','Close tab');close.addEventListener('click',e=>{e.stopPropagation();closeBrowserTab(index)});b.append(label,close);b.addEventListener('click',()=>selectBrowserTab(index));root.append(b)})}
+function showBrowserTab(){const tab=browserTabs[activeBrowserTab];if(!tab)return;$('url').value=tab.url||'';const frame=$('browser-frame'),empty=$('browser-empty');if(tab.url){empty.classList.add('hidden');if(frame.dataset.currentUrl!==tab.url){frame.src=tab.url;frame.dataset.currentUrl=tab.url}$('browser-status').textContent='TAB '+(activeBrowserTab+1)+' / '+browserTabs.length+' · '+tab.url}else{frame.removeAttribute('src');frame.dataset.currentUrl='';empty.classList.remove('hidden');$('browser-status').textContent='NEW TAB · READY'}renderBrowserTabs();saveBrowser()}
+function selectBrowserTab(index){if(index<0||index>=browserTabs.length)return;activeBrowserTab=index;showBrowserTab()}
+function addBrowserTab(url=''){if(browserTabs.length>=20){$('browser-status').textContent='TAB LIMIT REACHED (20). CLOSE A TAB FIRST.';return}browserTabs.push({title:url?new URL(url).hostname.replace(/^www\./,''):'New Tab',url});activeBrowserTab=browserTabs.length-1;showBrowserTab()}
+function closeBrowserTab(index){if(browserTabs.length===1){browserTabs=[{title:'New Tab',url:''}];activeBrowserTab=0}else{browserTabs.splice(index,1);if(index<activeBrowserTab)activeBrowserTab--;else if(index===activeBrowserTab)activeBrowserTab=Math.min(index,browserTabs.length-1)}showBrowserTab()}
+function goBrowser(value){const target=normalizeAddress(value);if(!target)return;const tab=browserTabs[activeBrowserTab];tab.url=target;try{tab.title=new URL(target).hostname.replace(/^www\./,'')||'Web'}catch(e){tab.title='Web'}$('browser-frame').dataset.currentUrl='';showBrowserTab()}
+try{const saved=JSON.parse(localStorage.getItem(BROWSER_KEY)||'null');if(saved&&Array.isArray(saved.tabs)&&saved.tabs.length){browserTabs=saved.tabs.filter(t=>t&&typeof t.url==='string').slice(0,20);activeBrowserTab=Math.min(Math.max(0,Number(saved.active)||0),browserTabs.length-1)}}catch(e){}
+if(!browserTabs.length)browserTabs=[{title:'New Tab',url:''}];showBrowserTab();
+$('webform').addEventListener('submit',e=>{e.preventDefault();goBrowser($('url').value)});
 $('browser-new').addEventListener('click',()=>addBrowserTab());
+$('browser-external').addEventListener('click',()=>{const tab=browserTabs[activeBrowserTab];if(tab&&tab.url)window.open(tab.url,'_blank','noopener');else $('browser-status').textContent='ENTER A WEBSITE FIRST.'});
+function matrix(){const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;z-index:10;background:#000';document.body.append(c);c.width=innerWidth;c.height=innerHeight;const x=c.getContext('2d'),y=Array(Math.ceil(c.width/14)).fill(0);const timer=setInterval(()=>{x.fillStyle='rgba(0,0,0,.08)';x.fillRect(0,0,c.width,c.height);x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--fg');x.font='14px monospace';y.forEach((v,i)=>{x.fillText(String.fromCharCode(33+Math.random()*90),i*14,v);y[i]=v>c.height&&Math.random()>.97?0:v+14})},50);c.addEventListener('click',()=>{clearInterval(timer);c.remove()},{once:true})}
+addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelector('canvas')?.click();show('term')}});
+function tick(){const now=new Date();const left=Math.ceil((end-Date.now())/1000);if(end&&left<=0){end=0;print('*** focus complete — take a break ***');show('term')}$('time').textContent=(end?'FOCUS '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' · ':'')+now.toLocaleTimeString();$('clock').textContent=now.toLocaleTimeString()}
+tick();setInterval(tick,1000);['[ OK ] power core','[ OK ] interface','[ OK ] local storage','welcome to '+name,'type help'].forEach((line,i)=>setTimeout(()=>print(line),i*250));
 
-$('browser-external').addEventListener('click',()=>{
- const tab=browserTabs[activeBrowserTab];
-
- if(tab&&tab.url){
-  window.open(tab.url,'_blank','noopener');
- }else{
-  $('browser-status').textContent='ENTER A WEBSITE FIRST.';
- }
-});
-
-// MATRIX EFFECT
-function matrix(){
- const c=document.createElement('canvas');
- c.style.cssText='position:fixed;inset:0;z-index:10;background:#000';
- document.body.append(c);
-
- c.width=innerWidth;
- c.height=innerHeight;
-
- const x=c.getContext('2d');
- const y=Array(Math.ceil(c.width/14)).fill(0);
-
- const timer=setInterval(()=>{
-  x.fillStyle='rgba(0,0,0,.08)';
-  x.fillRect(0,0,c.width,c.height);
-  x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--fg');
-  x.font='14px monospace';
-
-  y.forEach((v,i)=>{
-   x.fillText(String.fromCharCode(33+Math.random()*90),i*14,v);
-   y[i]=v>c.height&&Math.random()>.97?0:v+14;
-  });
- },50);
-
- c.addEventListener('click',()=>{
-  clearInterval(timer);
-  c.remove();
- },{once:true});
-}
-
-addEventListener('keydown',e=>{
- if(e.key==='Escape'){
-  document.querySelector('canvas')?.click();
-  show('term');
- }
-});
-
-// CLOCK AND FOCUS TIMER
-function tick(){
- const now=new Date();
- const left=Math.ceil((end-Date.now())/1000);
-
- if(end&&left<=0){
-  end=0;
-  print('*** focus complete — take a break ***');
-  show('term');
- }
-
- $('time').textContent=
-  (end?'FOCUS '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' · ':'')+
-  now.toLocaleTimeString();
-
- $('clock').textContent=now.toLocaleTimeString();
-}
-
-tick();
-setInterval(tick,1000);
-
-[
- '[ OK ] power core',
- '[ OK ] interface',
- '[ OK ] local storage',
- 'welcome to '+name,
- 'type help'
-].forEach((line,i)=>setTimeout(()=>print(line),i*250));
-
-// DESKTOP NAVIGATION
-const goPanel=id=>{
- document.querySelectorAll('main section').forEach(x=>x.classList.toggle('on',x.id===id));
- if(id==='stats')renderStats();
-};
-
-// Single navigation listener per dock button.
-document.querySelectorAll('nav [data-w]').forEach(b=>{
- b.addEventListener('click',()=>goPanel(b.dataset.w));
-});
-
-document.querySelectorAll('[data-open]').forEach(b=>{
- b.addEventListener('click',()=>goPanel(b.dataset.open));
-});
-
-function desktopTick(){
- const d=new Date();
- const time=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
- const date=d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric',year:'numeric'});
-
- ['linux-clock','ambient-clock'].forEach(id=>{
-  const el=$(id);
-  if(el)el.textContent=time;
- });
-
- ['linux-date','ambient-date'].forEach(id=>{
-  const el=$(id);
-  if(el)el.textContent=date;
- });
-}
-
-desktopTick();
-setInterval(desktopTick,1000);
-
-// GRADEBOOK
-let gradeData=[];
-
-try{
- gradeData=JSON.parse(localStorage.getItem('deck_grades')||'[]');
- if(!Array.isArray(gradeData))gradeData=[];
-}catch(e){
- gradeData=[];
-}
-
-function renderGrades(){
- const root=$('grade-list');
- root.replaceChildren();
-
- const avg=gradeData.length
-  ?gradeData.reduce((a,g)=>a+Number(g.score),0)/gradeData.length
-  :null;
-
- $('grade-average').textContent=avg===null?'—':avg.toFixed(1)+'%';
-
- gradeData.forEach(g=>{
-  const row=document.createElement('div');
-  row.className='entry';
-
-  const label=document.createElement('div');
-  label.className='entry-main';
-
-  const strong=document.createElement('strong');
-  strong.textContent=g.subject;
-
-  const small=document.createElement('small');
-  small.textContent=(g.label||'GRADE')+' · '+Number(g.score).toFixed(1)+'%';
-
-  label.append(strong,small);
-
-  const del=document.createElement('button');
-  del.textContent='×';
-
-  del.onclick=()=>{
-   gradeData=gradeData.filter(x=>x.id!==g.id);
-   localStorage.setItem('deck_grades',JSON.stringify(gradeData));
-   renderGrades();
-  };
-
-  row.append(label,del);
-  root.append(row);
- });
-}
-
-$('grade-form').addEventListener('submit',e=>{
- e.preventDefault();
-
- gradeData.push({
-  id:Date.now(),
-  subject:$('grade-subject').value.trim(),
-  label:$('grade-label').value.trim(),
-  score:Number($('grade-score').value)
- });
-
- localStorage.setItem('deck_grades',JSON.stringify(gradeData));
- e.target.reset();
- renderGrades();
-});
-
-renderGrades();
-
-// SYSTEM STATS
-function renderStats(){
- const read=k=>{
-  try{return JSON.parse(localStorage.getItem(k)||'[]')}
-  catch(e){return []}
- };
-
- $('stat-assign').textContent=read('deck_assignments').length;
- $('stat-classes').textContent=read('deck_schedule').length;
- $('stat-cards').textContent=read('deck_flashcards').length;
-
- const nb=read('deck_notebooks');
- $('stat-notebooks').textContent=
-  nb&&typeof nb==='object'?Object.keys(nb).length:0;
-}
-
-// BACKUP EXPORT
-$('vault-export').onclick=()=>{
- const keys=[
-  'name','theme','notes','todo',
-  'deck_assignments','deck_schedule','deck_notebooks',
-  'deck_flashcards','deck_grades','deck_browser_tabs'
- ];
-
- const data={
-  app:'DECK OS',
-  version:1,
-  created:new Date().toISOString(),
-  data:{}
- };
-
- keys.forEach(k=>{
-  const v=localStorage.getItem(k);
-  if(v!==null)data.data[k]=v;
- });
-
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');
-
- a.href=url;
- a.download='DECK-OS-backup-'+new Date().toISOString().slice(0,10)+'.json';
- a.click();
-
- setTimeout(()=>URL.revokeObjectURL(url),1000);
-
- $('vault-status').textContent='BACKUP EXPORTED. KEEP THE JSON FILE SAFE.';
-};
-
-// BACKUP RESTORE
-$('vault-import').onclick=async()=>{
- const file=$('vault-file').files[0];
-
- if(!file){
-  $('vault-status').textContent='SELECT A BACKUP FILE FIRST.';
-  return;
- }
-
- try{
-  const pack=JSON.parse(await file.text());
-
-  if(pack.app!=='DECK OS'||pack.version!==1||!pack.data){
-   throw Error('invalid');
-  }
-
-  if(!confirm('Restore this backup? Matching DECK OS data on this phone will be overwritten.')){
-   return;
-  }
-
-  Object.entries(pack.data).forEach(([k,v])=>{
-   if([
-    'name','theme','notes','todo','deck_assignments',
-    'deck_schedule','deck_notebooks','deck_flashcards',
-    'deck_grades','deck_browser_tabs'
-   ].includes(k)&&typeof v==='string'){
-    localStorage.setItem(k,v);
-   }
-  });
-
-  location.reload();
- }catch(e){
-  $('vault-status').textContent='INVALID OR UNSUPPORTED BACKUP FILE.';
- }
-};
-
-// FULL SCREEN
-$('ambient-full').onclick=async()=>{
- try{
-  if(!document.fullscreenElement){
-   await document.documentElement.requestFullscreen();
-  }else{
-   await document.exitFullscreen();
-  }
- }catch(e){
-  $('ambient-full').textContent='FULL SCREEN NOT AVAILABLE IN THIS BROWSER';
- }
-};
-
-// POINTER SUPPORT
+// Linux-inspired desktop additions
+const goPanel=id=>{document.querySelectorAll('main section').forEach(x=>x.classList.toggle('on',x.id===id));if(id==='stats')renderStats()};
+document.querySelectorAll('nav [data-w]').forEach(b=>b.addEventListener('click',()=>goPanel(b.dataset.w)));
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>goPanel(b.dataset.open)));
+function desktopTick(){const d=new Date();const time=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});const date=d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric',year:'numeric'});['linux-clock','ambient-clock'].forEach(id=>{const el=$(id);if(el)el.textContent=time});['linux-date','ambient-date'].forEach(id=>{const el=$(id);if(el)el.textContent=date})}desktopTick();setInterval(desktopTick,1000);
+let gradeData=[];try{gradeData=JSON.parse(localStorage.getItem('deck_grades')||'[]');if(!Array.isArray(gradeData))gradeData=[]}catch(e){gradeData=[]}
+function renderGrades(){const root=$('grade-list');root.replaceChildren();const avg=gradeData.length?gradeData.reduce((a,g)=>a+Number(g.score),0)/gradeData.length:null;$('grade-average').textContent=avg===null?'—':avg.toFixed(1)+'%';gradeData.forEach(g=>{const row=document.createElement('div');row.className='entry';const label=document.createElement('div');label.className='entry-main';const strong=document.createElement('strong');strong.textContent=g.subject;const small=document.createElement('small');small.textContent=(g.label||'GRADE')+' · '+Number(g.score).toFixed(1)+'%';label.append(strong,small);const del=document.createElement('button');del.textContent='×';del.onclick=()=>{gradeData=gradeData.filter(x=>x.id!==g.id);localStorage.setItem('deck_grades',JSON.stringify(gradeData));renderGrades()};row.append(label,del);root.append(row)})}
+$('grade-form').addEventListener('submit',e=>{e.preventDefault();gradeData.push({id:Date.now(),subject:$('grade-subject').value.trim(),label:$('grade-label').value.trim(),score:Number($('grade-score').value)});localStorage.setItem('deck_grades',JSON.stringify(gradeData));e.target.reset();renderGrades()});renderGrades();
+function renderStats(){const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}};$('stat-assign').textContent=read('deck_assignments').length;$('stat-classes').textContent=read('deck_schedule').length;$('stat-cards').textContent=read('deck_flashcards').length;const nb=read('deck_notebooks');$('stat-notebooks').textContent=nb&&typeof nb==='object'?Object.keys(nb).length:0}
+$('vault-export').onclick=()=>{const keys=['name','theme','notes','todo','deck_assignments','deck_schedule','deck_notebooks','deck_flashcards','deck_grades','deck_browser_tabs'];const data={app:'DECK OS',version:1,created:new Date().toISOString(),data:{}};keys.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)data.data[k]=v});const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='DECK-OS-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);$('vault-status').textContent='BACKUP EXPORTED. KEEP THE JSON FILE SAFE.'};
+$('vault-import').onclick=async()=>{const file=$('vault-file').files[0];if(!file){$('vault-status').textContent='SELECT A BACKUP FILE FIRST.';return}try{const pack=JSON.parse(await file.text());if(pack.app!=='DECK OS'||pack.version!==1||!pack.data)throw Error('invalid');if(!confirm('Restore this backup? Matching DECK OS data on this phone will be overwritten.'))return;Object.entries(pack.data).forEach(([k,v])=>{if(['name','theme','notes','todo','deck_assignments','deck_schedule','deck_notebooks','deck_flashcards','deck_grades','deck_browser_tabs'].includes(k)&&typeof v==='string')localStorage.setItem(k,v)});location.reload()}catch(e){$('vault-status').textContent='INVALID OR UNSUPPORTED BACKUP FILE.'}};
+$('ambient-full').onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){$('ambient-full').textContent='FULL SCREEN NOT AVAILABLE IN THIS BROWSER'}};
+// Keep a desktop-style pointer affordance for mouse/trackpad users; touch remains fully supported.
 document.documentElement.classList.add('pointer-ready');
 
 </script>
-</body>
-</html>
+</body></html>
