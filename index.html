@@ -32,6 +32,12 @@ button,a{font:inherit;color:#f2b36c;background:linear-gradient(#343a42,#292e35);
 #browser-frame{width:100%;height:100%;border:0;background:var(--bg)}
 .browser-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;color:#c9cdd2;background:linear-gradient(145deg,#252a30,#171a1e)}
 .browser-empty.hidden{display:none}
+.browser-fallback-title{color:#f0ad60;font-size:14px;letter-spacing:1.5px}
+.browser-fallback-copy{max-width:440px;line-height:1.7;color:#b9c0c8;font-size:12px}
+.browser-fallback-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.browser-fallback-actions a{display:inline-block}
+.browser-fallback-note{font-size:10px;color:#858d96;line-height:1.5}
+.browser-frame-wrap.is-fallback #browser-frame{display:none}
 .browser-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px}
 .browser-bottom .hint{font-size:10px}
 .browser-bottom button{white-space:nowrap;font-size:11px;padding:8px}
@@ -52,7 +58,7 @@ button,a{font:inherit;color:#f2b36c;background:linear-gradient(#343a42,#292e35);
 <a href="https://mail.google.com/" target="_blank" rel="noopener">GMAIL ↗</a>
 <a href="https://www.wikipedia.org/" target="_blank" rel="noopener">WIKIPEDIA ↗</a>
 </div></section>
-<section id="web"><h2>DECK BROWSER</h2><p class="hint">MULTI-TAB WEB ACCESS // TABS SAVE ON THIS DEVICE</p><div id="browser-tabs" class="browser-tabs" role="tablist" aria-label="Browser tabs"></div><div class="browser-controls"><button id="browser-new" type="button">＋ TAB</button><form id="webform" class="row browser-address"><input id="url" type="search" enterkeyhint="go" autocapitalize="off" spellcheck="false" placeholder="Search or enter a website address" aria-label="Search or website address"><button type="submit">GO ↗</button></form></div><div class="browser-frame-wrap"><iframe id="browser-frame" title="DECK OS browser" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; clipboard-read; clipboard-write"></iframe><div id="browser-empty" class="browser-empty"><strong>DECK BROWSER READY</strong><span>Open a website or search the web.</span><span class="hint">Some websites block embedded viewing. Use OPEN EXTERNALLY if one won't load.</span></div></div><div class="browser-bottom"><span id="browser-status" class="hint">LOCAL TAB SESSION // SAVED ON THIS DEVICE</span><button id="browser-external" type="button">OPEN EXTERNALLY ↗</button></div></section>
+<section id="web"><h2>DECK BROWSER</h2><p class="hint">MULTI-TAB WEB ACCESS // TABS SAVE ON THIS DEVICE</p><div id="browser-tabs" class="browser-tabs" role="tablist" aria-label="Browser tabs"></div><div class="browser-controls"><button id="browser-new" type="button">＋ TAB</button><form id="webform" class="row browser-address"><input id="url" type="search" enterkeyhint="go" autocapitalize="off" spellcheck="false" placeholder="Search or enter a website address" aria-label="Search or website address"><button type="submit">GO ↗</button></form></div><div class="browser-frame-wrap"><iframe id="browser-frame" title="DECK OS browser" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; clipboard-read; clipboard-write"></iframe><div id="browser-empty" class="browser-empty"><strong class="browser-fallback-title">DECK BROWSER READY</strong><span class="browser-fallback-copy">Open a website or search the web.</span><span class="browser-fallback-note">Some websites do not allow embedded viewing. DECK OS will show an external-opening option instead of leaving a blank page.</span></div></div><div class="browser-bottom"><span id="browser-status" class="hint">LOCAL TAB SESSION // SAVED ON THIS DEVICE</span><button id="browser-external" type="button">OPEN EXTERNALLY ↗</button></div></section>
 <section id="todo"><h2> TASK LIST </h2><form id="todoform" class="row"><input id="todo-input" maxlength="180" placeholder="Add a task..." aria-label="New task"><button type="submit">ADD +</button></form><p id="todo-count" class="hint">0 ITEMS</p><div id="todo-list"></div><p class="hint">Items are saved on this device.</p><button id="clear-done" type="button">CLEAR COMPLETED</button></section>
 <section id="calc"><h2>CALCULATOR</h2><div id="calc-display" class="calc-display">0</div><div class="calc-grid">
 <button data-calc="clear">AC</button><button data-calc="back">⌫</button><button data-calc="%">%</button><button data-calc="/">÷</button>
@@ -138,19 +144,104 @@ else if(k==='theme'&&themes[arg]){theme(arg);print('theme set to '+arg)}else if(
 // Multi-tab browser: URL/title/active tab persist in localStorage.
 const BROWSER_KEY='deck_browser_tabs';
 let browserTabs=[];let activeBrowserTab=0;
-function normalizeAddress(value){const raw=String(value||'').trim();if(!raw)return '';if(/^https?:\/\//i.test(raw))return raw;if(/^[\w-]+\.[a-z]{2,}([/:?#].*)?$/i.test(raw))return 'https://'+raw;return 'https://duckduckgo.com/?q='+encodeURIComponent(raw)}
+function normalizeAddress(value){
+ const raw=String(value||'').trim();
+ if(!raw)return '';
+ if(/^https?:\/\//i.test(raw))return raw;
+ if(/^[\w-]+\.[a-z]{2,}([/:?#].*)?$/i.test(raw))return 'https://'+raw;
+ return 'https://duckduckgo.com/?q='+encodeURIComponent(raw);
+}
+function isKnownBlockedSite(url){
+ try{
+  const host=new URL(url).hostname.toLowerCase().replace(/^www\./,'');
+  return ['youtube.com','youtu.be','google.com','google.ca','accounts.google.com','instagram.com','facebook.com','tiktok.com','x.com','twitter.com','reddit.com','netflix.com','spotify.com','discord.com','duckduckgo.com'].some(domain=>host===domain||host.endsWith('.'+domain));
+ }catch(e){return false}
+}
+function browserFallback(tab,kind){
+ const root=$('browser-empty'),wrap=document.querySelector('.browser-frame-wrap');
+ const title=root.querySelector('.browser-fallback-title');
+ const copy=root.querySelector('.browser-fallback-copy');
+ const note=root.querySelector('.browser-fallback-note');
+ const actions=root.querySelector('.browser-fallback-actions');
+ if(actions)actions.remove();
+ if(kind==='ready'){
+  title.textContent='DECK BROWSER READY';
+  copy.textContent='Open a website or search the web.';
+  note.textContent='Some websites do not allow embedded viewing. DECK OS will show an external-opening option instead of leaving a blank page.';
+ }else{
+  const host=(()=>{try{return new URL(tab.url).hostname.replace(/^www\./,'')}catch(e){return 'this website'}})();
+  title.textContent=isKnownBlockedSite(tab.url)?'EXTERNAL ACCESS REQUIRED':'SITE MAY NOT EMBED';
+  copy.textContent=isKnownBlockedSite(tab.url)?host+' restricts being displayed inside another website. Your link is fine; open it in Safari to use it.':'If this page stays blank, the website may block embedded browsing. Open it in Safari instead.';
+  note.textContent='Your tabs and addresses remain saved in DECK OS. The website itself opens in your browser.';
+  const row=document.createElement('div');row.className='browser-fallback-actions';
+  const open=document.createElement('a');open.href=tab.url;open.target='_blank';open.rel='noopener noreferrer';open.textContent='OPEN '+(host.toUpperCase())+' ↗';
+  const retry=document.createElement('button');retry.type='button';retry.textContent='TRY INSIDE DECK';
+  retry.addEventListener('click',()=>{wrap.classList.remove('is-fallback');root.classList.add('hidden');const frame=$('browser-frame');frame.dataset.currentUrl='';frame.src=tab.url;$('browser-status').textContent='TRYING EMBEDDED VIEW · '+tab.url});
+  row.append(open,retry);root.append(row);
+ }
+}
 function saveBrowser(){try{localStorage.setItem(BROWSER_KEY,JSON.stringify({tabs:browserTabs,active:activeBrowserTab}))}catch(e){$('browser-status').textContent='TAB SAVE FAILED — DEVICE STORAGE MAY BE FULL.'}}
-function renderBrowserTabs(){const root=$('browser-tabs');root.replaceChildren();browserTabs.forEach((tab,index)=>{const b=document.createElement('button');b.type='button';b.className='browser-tab'+(index===activeBrowserTab?' active':'');b.setAttribute('role','tab');b.setAttribute('aria-selected',index===activeBrowserTab?'true':'false');const label=document.createElement('span');label.className='tab-name';label.textContent=tab.title||tab.url||'NEW TAB';const close=document.createElement('span');close.className='tab-close';close.textContent='×';close.setAttribute('aria-label','Close tab');close.addEventListener('click',e=>{e.stopPropagation();closeBrowserTab(index)});b.append(label,close);b.addEventListener('click',()=>selectBrowserTab(index));root.append(b)})}
-function showBrowserTab(){const tab=browserTabs[activeBrowserTab];if(!tab)return;$('url').value=tab.url||'';const frame=$('browser-frame'),empty=$('browser-empty');if(tab.url){empty.classList.add('hidden');if(frame.dataset.currentUrl!==tab.url){frame.src=tab.url;frame.dataset.currentUrl=tab.url}$('browser-status').textContent='TAB '+(activeBrowserTab+1)+' / '+browserTabs.length+' · '+tab.url}else{frame.removeAttribute('src');frame.dataset.currentUrl='';empty.classList.remove('hidden');$('browser-status').textContent='NEW TAB · READY'}renderBrowserTabs();saveBrowser()}
+function renderBrowserTabs(){
+ const root=$('browser-tabs');root.replaceChildren();
+ browserTabs.forEach((tab,index)=>{
+  const b=document.createElement('button');b.type='button';b.className='browser-tab'+(index===activeBrowserTab?' active':'');b.setAttribute('role','tab');b.setAttribute('aria-selected',index===activeBrowserTab?'true':'false');
+  const label=document.createElement('span');label.className='tab-name';label.textContent=tab.title||tab.url||'NEW TAB';
+  const close=document.createElement('span');close.className='tab-close';close.textContent='×';close.setAttribute('aria-label','Close tab');
+  close.addEventListener('click',e=>{e.stopPropagation();closeBrowserTab(index)});
+  b.append(label,close);b.addEventListener('click',()=>selectBrowserTab(index));root.append(b);
+ });
+}
+function showBrowserTab(){
+ const tab=browserTabs[activeBrowserTab];if(!tab)return;
+ $('url').value=tab.url||'';
+ const frame=$('browser-frame'),empty=$('browser-empty'),wrap=document.querySelector('.browser-frame-wrap');
+ if(tab.url){
+  if(isKnownBlockedSite(tab.url)){
+   frame.removeAttribute('src');frame.dataset.currentUrl='';wrap.classList.add('is-fallback');empty.classList.remove('hidden');browserFallback(tab,'blocked');
+   $('browser-status').textContent='EXTERNAL SITE · '+tab.url;
+  }else{
+   wrap.classList.remove('is-fallback');empty.classList.add('hidden');
+   if(frame.dataset.currentUrl!==tab.url){frame.src=tab.url;frame.dataset.currentUrl=tab.url}
+   $('browser-status').textContent='TAB '+(activeBrowserTab+1)+' / '+browserTabs.length+' · '+tab.url;
+   browserFallback(tab,'blocked');
+  }
+ }else{
+  frame.removeAttribute('src');frame.dataset.currentUrl='';wrap.classList.remove('is-fallback');empty.classList.remove('hidden');browserFallback(tab,'ready');
+  $('browser-status').textContent='NEW TAB · READY';
+ }
+ renderBrowserTabs();saveBrowser();
+}
 function selectBrowserTab(index){if(index<0||index>=browserTabs.length)return;activeBrowserTab=index;showBrowserTab()}
-function addBrowserTab(url=''){if(browserTabs.length>=20){$('browser-status').textContent='TAB LIMIT REACHED (20). CLOSE A TAB FIRST.';return}browserTabs.push({title:url?new URL(url).hostname.replace(/^www\./,''):'New Tab',url});activeBrowserTab=browserTabs.length-1;showBrowserTab()}
-function closeBrowserTab(index){if(browserTabs.length===1){browserTabs=[{title:'New Tab',url:''}];activeBrowserTab=0}else{browserTabs.splice(index,1);if(index<activeBrowserTab)activeBrowserTab--;else if(index===activeBrowserTab)activeBrowserTab=Math.min(index,browserTabs.length-1)}showBrowserTab()}
-function goBrowser(value){const target=normalizeAddress(value);if(!target)return;const tab=browserTabs[activeBrowserTab];tab.url=target;try{tab.title=new URL(target).hostname.replace(/^www\./,'')||'Web'}catch(e){tab.title='Web'}$('browser-frame').dataset.currentUrl='';showBrowserTab()}
-try{const saved=JSON.parse(localStorage.getItem(BROWSER_KEY)||'null');if(saved&&Array.isArray(saved.tabs)&&saved.tabs.length){browserTabs=saved.tabs.filter(t=>t&&typeof t.url==='string').slice(0,20);activeBrowserTab=Math.min(Math.max(0,Number(saved.active)||0),browserTabs.length-1)}}catch(e){}
-if(!browserTabs.length)browserTabs=[{title:'New Tab',url:''}];showBrowserTab();
+function addBrowserTab(url=''){
+ if(browserTabs.length>=20){$('browser-status').textContent='TAB LIMIT REACHED (20). CLOSE A TAB FIRST.';return}
+ let title='New Tab';try{if(url)title=new URL(url).hostname.replace(/^www\./,'')}catch(e){}
+ browserTabs.push({title,url});activeBrowserTab=browserTabs.length-1;showBrowserTab();
+}
+function closeBrowserTab(index){
+ if(browserTabs.length===1){browserTabs=[{title:'New Tab',url:''}];activeBrowserTab=0}
+ else{browserTabs.splice(index,1);if(index<activeBrowserTab)activeBrowserTab--;else if(index===activeBrowserTab)activeBrowserTab=Math.min(index,browserTabs.length-1)}
+ showBrowserTab();
+}
+function goBrowser(value){
+ const target=normalizeAddress(value);if(!target)return;
+ const tab=browserTabs[activeBrowserTab];tab.url=target;
+ try{tab.title=new URL(target).hostname.replace(/^www\./,'')||'Web'}catch(e){tab.title='Web'}
+ $('browser-frame').dataset.currentUrl='';showBrowserTab();
+}
+try{
+ const saved=JSON.parse(localStorage.getItem(BROWSER_KEY)||'null');
+ if(saved&&Array.isArray(saved.tabs)&&saved.tabs.length){browserTabs=saved.tabs.filter(t=>t&&typeof t.url==='string').slice(0,20);activeBrowserTab=Math.min(Math.max(0,Number(saved.active)||0),browserTabs.length-1)}
+}catch(e){}
+if(!browserTabs.length)browserTabs=[{title:'New Tab',url:''}];
+showBrowserTab();
 $('webform').addEventListener('submit',e=>{e.preventDefault();goBrowser($('url').value)});
 $('browser-new').addEventListener('click',()=>addBrowserTab());
-$('browser-external').addEventListener('click',()=>{const tab=browserTabs[activeBrowserTab];if(tab&&tab.url)window.open(tab.url,'_blank','noopener');else $('browser-status').textContent='ENTER A WEBSITE FIRST.'});
+$('browser-external').addEventListener('click',()=>{
+ const tab=browserTabs[activeBrowserTab];
+ if(tab&&tab.url)window.open(tab.url,'_blank','noopener');
+ else $('browser-status').textContent='ENTER A WEBSITE FIRST.';
+});
+
 function matrix(){const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;z-index:10;background:#000';document.body.append(c);c.width=innerWidth;c.height=innerHeight;const x=c.getContext('2d'),y=Array(Math.ceil(c.width/14)).fill(0);const timer=setInterval(()=>{x.fillStyle='rgba(0,0,0,.08)';x.fillRect(0,0,c.width,c.height);x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--fg');x.font='14px monospace';y.forEach((v,i)=>{x.fillText(String.fromCharCode(33+Math.random()*90),i*14,v);y[i]=v>c.height&&Math.random()>.97?0:v+14})},50);c.addEventListener('click',()=>{clearInterval(timer);c.remove()},{once:true})}
 addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelector('canvas')?.click();show('term')}});
 function tick(){const now=new Date();const left=Math.ceil((end-Date.now())/1000);if(end&&left<=0){end=0;print('*** focus complete — take a break ***');show('term')}$('time').textContent=(end?'FOCUS '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' · ':'')+now.toLocaleTimeString();$('clock').textContent=now.toLocaleTimeString()}
